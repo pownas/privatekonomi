@@ -1,8 +1,8 @@
 ﻿# 🛡️ Security & SBOM Scan Report
-*Genererad den: 2026-11-23 05:25:38*
+*Genererad den: 2026-11-30 05:26:05*
 *Genererad av [SbomScanner.csproj](../tests/SbomScanner/SbomScanner.csproj)*
 
-Sårbarhetsdata: NuGet, hämtad 2026-11-23 05:25:37Z.
+Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
 
 ## 📊 Översikt
 <table width="100%">
@@ -10,7 +10,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-23 05:25:37Z.
     <td align="center" width="25%" style="background-color:#f6f8fa; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #d0d7de;"><b>Totalt skannade</b><br><font size="5" color="#1f2328">214</font></td>
     <td align="center" width="25%" style="background-color:#ffebe9; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #ffc1c0;"><b>⚠️ Aktiva sårbarheter</b><br><font size="5" color="#cf222e"><b>0</b></font></td>
     <td align="center" width="25%" style="background-color:#fff8c5; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #eee0b0;"><b>🔄 Olika paketversioner</b><br><font size="5" color="#9a6700"><b>3</b></font></td>
-    <td align="center" width="25%" style="background-color:#ddf4ff; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #b6e3ff;"><b>📦 Outdaterade paket</b><br><font size="5" color="#0969da"><b>94</b></font></td>
+    <td align="center" width="25%" style="background-color:#ddf4ff; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #b6e3ff;"><b>📦 Outdaterade paket</b><br><font size="5" color="#0969da"><b>95</b></font></td>
   </tr>
 </table>
 
@@ -188,7 +188,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-23 05:25:37Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>KubernetesClient</b></td>
       <td><code>19.0.2</code></td>
-      <td><code>21.0.8</code></td>
+      <td><code>21.0.41</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -405,14 +405,14 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-23 05:25:37Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.Data.SqlClient</b></td>
       <td><code>6.1.6</code></td>
-      <td><code>7.1.2</code></td>
+      <td><code>8.0.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.Data.SqlClient.SNI.runtime</b></td>
       <td><code>6.0.2</code></td>
-      <td><code>7.1.2</code></td>
+      <td><code>8.0.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
@@ -1126,7 +1126,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-23 05:25:37Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Nerdbank.Streams</b></td>
       <td><code>2.13.16</code></td>
-      <td><code>2.14.411</code></td>
+      <td><code>2.14.416</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -1270,10 +1270,10 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-23 05:25:37Z.
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog</b></td>
       <td><code>4.4.0</code></td>
-      <td><code>4.4.0</code></td>
+      <td><code>4.4.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore, Serilog.Sinks.File</font></td>
     </tr>
     <tr>
