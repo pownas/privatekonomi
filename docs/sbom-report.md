@@ -1,8 +1,8 @@
 ﻿# 🛡️ Security & SBOM Scan Report
-*Genererad den: 2026-11-30 05:26:05*
+*Genererad den: 2026-12-07 05:26:01*
 *Genererad av [SbomScanner.csproj](../tests/SbomScanner/SbomScanner.csproj)*
 
-Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
+Sårbarhetsdata: NuGet, hämtad 2026-12-07 05:26:00Z.
 
 ## 📊 Översikt
 <table width="100%">
@@ -10,7 +10,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
     <td align="center" width="25%" style="background-color:#f6f8fa; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #d0d7de;"><b>Totalt skannade</b><br><font size="5" color="#1f2328">214</font></td>
     <td align="center" width="25%" style="background-color:#ffebe9; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #ffc1c0;"><b>⚠️ Aktiva sårbarheter</b><br><font size="5" color="#cf222e"><b>0</b></font></td>
     <td align="center" width="25%" style="background-color:#fff8c5; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #eee0b0;"><b>🔄 Olika paketversioner</b><br><font size="5" color="#9a6700"><b>3</b></font></td>
-    <td align="center" width="25%" style="background-color:#ddf4ff; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #b6e3ff;"><b>📦 Outdaterade paket</b><br><font size="5" color="#0969da"><b>95</b></font></td>
+    <td align="center" width="25%" style="background-color:#ddf4ff; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #b6e3ff;"><b>📦 Outdaterade paket</b><br><font size="5" color="#0969da"><b>109</b></font></td>
   </tr>
 </table>
 
@@ -52,24 +52,24 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
   </thead>
   <tbody>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Aspire.Hosting</b></td>
       <td><code>17.0.0</code></td>
-      <td><code>17.0.0</code></td>
+      <td><code>17.0.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Aspire.Hosting.AppHost</b></td>
       <td><code>17.0.0</code></td>
-      <td><code>17.0.0</code></td>
+      <td><code>17.0.1</code></td>
       <td><font size="2">Ja (17.0.0)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Aspire.Hosting.Dotnet</b></td>
       <td><code>17.0.0</code></td>
-      <td><code>17.0.0</code></td>
+      <td><code>17.0.1</code></td>
       <td><font size="2">Ja (17.0.0)</font></td>
     </tr>
     <tr>
@@ -167,7 +167,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Grpc.Tools</b></td>
       <td><code>2.83.0</code></td>
-      <td><code>2.85.0</code></td>
+      <td><code>2.86.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -199,17 +199,17 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><font size="2">Ja (5.0.0)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>MessagePack</b></td>
       <td><code>3.1.12</code></td>
-      <td><code>3.1.12</code></td>
+      <td><code>4.0.0</code></td>
       <td><font size="2">Ja (3.1.12)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>MessagePack.Annotations</b></td>
       <td><code>3.1.12</code></td>
-      <td><code>3.1.12</code></td>
+      <td><code>4.0.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -818,21 +818,21 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.Identity.Client</b></td>
       <td><code>4.84.2</code></td>
-      <td><code>4.92.0</code></td>
+      <td><code>4.93.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.Identity.Client.Broker</b></td>
       <td><code>4.84.2</code></td>
-      <td><code>4.92.0</code></td>
+      <td><code>4.93.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.Identity.Client.Extensions.Msal</b></td>
       <td><code>4.78.0</code></td>
-      <td><code>4.92.0</code></td>
+      <td><code>4.93.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
@@ -846,42 +846,42 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Abstractions</b></td>
       <td><code>8.14.0</code></td>
-      <td><code>8.23.0</code></td>
+      <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.JsonWebTokens</b></td>
       <td><code>7.7.1</code></td>
-      <td><code>8.23.0</code></td>
+      <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Logging</b></td>
       <td><code>7.7.1</code></td>
-      <td><code>8.23.0</code></td>
+      <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Protocols</b></td>
       <td><code>7.7.1</code></td>
-      <td><code>8.23.0</code></td>
+      <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Protocols.OpenIdConnect</b></td>
       <td><code>7.7.1</code></td>
-      <td><code>8.23.0</code></td>
+      <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Tokens</b></td>
       <td><code>7.7.1</code></td>
-      <td><code>8.23.0</code></td>
+      <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
@@ -1042,14 +1042,14 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>ModelContextProtocol</b></td>
       <td><code>1.4.1</code></td>
-      <td><code>2.4.0</code></td>
+      <td><code>2.4.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>ModelContextProtocol.Core</b></td>
       <td><code>1.4.1</code></td>
-      <td><code>2.4.0</code></td>
+      <td><code>2.4.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -1119,7 +1119,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Nerdbank.MessagePack</b></td>
       <td><code>1.2.4</code></td>
-      <td><code>1.4.104</code></td>
+      <td><code>1.4.108</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -1273,63 +1273,63 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog</b></td>
       <td><code>4.4.0</code></td>
-      <td><code>4.4.1</code></td>
+      <td><code>4.4.2</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore, Serilog.Sinks.File</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog.AspNetCore</b></td>
       <td><code>11.0.0</code></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><font size="2">Ja (11.0.0)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog.Extensions.Hosting</b></td>
       <td><code>11.0.0</code></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog.Extensions.Logging</b></td>
       <td><code>11.0.0</code></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog.Formatting.Compact</b></td>
       <td><code>3.0.0</code></td>
-      <td><code>3.0.0</code></td>
+      <td><code>3.1.0</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog.Settings.Configuration</b></td>
       <td><code>11.0.0</code></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog.Sinks.Console</b></td>
       <td><code>6.1.1</code></td>
-      <td><code>6.1.1</code></td>
+      <td><code>6.1.2</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog.Sinks.Debug</b></td>
       <td><code>3.0.0</code></td>
-      <td><code>3.0.0</code></td>
+      <td><code>3.0.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Serilog.Sinks.File</b></td>
       <td><code>7.0.0</code></td>
-      <td><code>7.0.0</code></td>
+      <td><code>8.0.0</code></td>
       <td><font size="2">Ja (7.0.0)</font></td>
     </tr>
     <tr>
@@ -1483,7 +1483,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.IdentityModel.Tokens.Jwt</b></td>
       <td><code>7.7.1</code></td>
-      <td><code>8.23.0</code></td>
+      <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
@@ -1543,10 +1543,10 @@ Sårbarhetsdata: NuGet, hämtad 2026-11-30 05:26:03Z.
       <td><font size="2">Ja (5.2.0)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>YamlDotNet</b></td>
       <td><code>18.1.0</code></td>
-      <td><code>18.1.0</code></td>
+      <td><code>18.1.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
   </tbody>
