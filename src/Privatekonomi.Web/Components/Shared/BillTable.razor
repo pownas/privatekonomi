@@ -1,0 +1,148 @@
+@using System.Globalization
+@using Privatekonomi.Core.Models
+
+@if (Bills.Any())
+{
+    <MudTable Items="Bills" Hover="true" Striped="true">
+        <HeaderContent>
+            <MudTh>Namn</MudTh>
+            <MudTh>Belopp</MudTh>
+            <MudTh>Förfallodatum</MudTh>
+            @if (View == BillTableView.Paid)
+            {
+                <MudTh>Betaldatum</MudTh>
+            }
+            else if (View == BillTableView.Pending)
+            {
+                <MudTh>Betalningsmetod</MudTh>
+                <MudTh>Kategori</MudTh>
+            }
+            else
+            {
+                <MudTh>Status</MudTh>
+                <MudTh>Betalningsmetod</MudTh>
+            }
+            <MudTh>Åtgärder</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Namn">
+                @context.Name
+                @if (View == BillTableView.Pending && context.IsRecurring)
+                {
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info">Återkommande</MudChip>
+                }
+            </MudTd>
+            <MudTd DataLabel="Belopp">@context.Amount.ToString("C", SwedishCulture)</MudTd>
+            <MudTd DataLabel="Förfallodatum">
+                @if (View == BillTableView.Pending)
+                {
+                    <span style="@(context.DueDate < DateTime.Today ? "color: red; font-weight: bold;" : "")">
+                        @context.DueDate.ToString("yyyy-MM-dd")
+                    </span>
+                }
+                else
+                {
+                    @context.DueDate.ToString("yyyy-MM-dd")
+                }
+            </MudTd>
+            @if (View == BillTableView.Paid)
+            {
+                <MudTd DataLabel="Betaldatum">@(context.PaidDate?.ToString("yyyy-MM-dd") ?? "-")</MudTd>
+            }
+            else if (View == BillTableView.Pending)
+            {
+                <MudTd DataLabel="Betalningsmetod">@context.PaymentMethod</MudTd>
+                <MudTd DataLabel="Kategori">
+                    @if (context.Category != null)
+                    {
+                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Style="@($"background-color: {context.Category.Color}; color: white;")">
+                            @context.Category.Name
+                        </MudChip>
+                    }
+                </MudTd>
+            }
+            else
+            {
+                <MudTd DataLabel="Status">
+                    <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context.Status)">
+                        @GetStatusLabel(context.Status)
+                    </MudChip>
+                </MudTd>
+                <MudTd DataLabel="Betalningsmetod">@context.PaymentMethod</MudTd>
+            }
+            <MudTd DataLabel="Åtgärder">
+                @if (View == BillTableView.Pending || (View == BillTableView.All && context.Status == "Pending"))
+                {
+                    <MudIconButton Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" Color="Color.Success"
+                                   OnClick="@(() => OnMarkAsPaid.InvokeAsync(context))" title="Markera som betald" />
+                }
+                @if (View != BillTableView.Paid)
+                {
+                    <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Primary"
+                                   OnClick="@(() => OnEdit.InvokeAsync(context))" />
+                }
+                @if (View == BillTableView.Pending || (View == BillTableView.All && context.Status == "Pending"))
+                {
+                    <MudBadge Content="@context.Reminders.Count(reminder => !reminder.IsSent)"
+                              Color="Color.Info"
+                              Overlap="true"
+                              Visible="@(context.Reminders.Any(reminder => !reminder.IsSent))">
+                        <MudIconButton Icon="@Icons.Material.Filled.NotificationsActive" Size="Size.Small" Color="Color.Warning"
+                                       OnClick="@(() => OnShowReminders.InvokeAsync(context))" title="Påminnelser" />
+                    </MudBadge>
+                }
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"
+                               OnClick="@(() => OnDelete.InvokeAsync(context))" />
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+}
+else
+{
+    <MudText Typo="Typo.body2" Color="Color.Secondary">@EmptyMessage</MudText>
+}
+
+@code {
+    private static readonly CultureInfo SwedishCulture = CultureInfo.GetCultureInfo("sv-SE");
+
+    [Parameter, EditorRequired]
+    public IEnumerable<Bill> Bills { get; set; } = Array.Empty<Bill>();
+
+    [Parameter, EditorRequired]
+    public BillTableView View { get; set; }
+
+    [Parameter, EditorRequired]
+    public string EmptyMessage { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<Bill> OnMarkAsPaid { get; set; }
+
+    [Parameter]
+    public EventCallback<Bill> OnEdit { get; set; }
+
+    [Parameter]
+    public EventCallback<Bill> OnShowReminders { get; set; }
+
+    [Parameter]
+    public EventCallback<Bill> OnDelete { get; set; }
+
+    private static Color GetStatusColor(string status) =>
+        status switch
+        {
+            "Pending" => Color.Warning,
+            "Paid" => Color.Success,
+            "Overdue" => Color.Error,
+            "Cancelled" => Color.Default,
+            _ => Color.Default
+        };
+
+    private static string GetStatusLabel(string status) =>
+        status switch
+        {
+            "Pending" => "Väntande",
+            "Paid" => "Betald",
+            "Overdue" => "Försenad",
+            "Cancelled" => "Avbruten",
+            _ => status
+        };
+}
