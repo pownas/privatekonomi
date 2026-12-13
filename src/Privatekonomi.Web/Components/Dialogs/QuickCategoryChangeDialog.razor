@@ -22,57 +22,25 @@
                 Välj en ny kategori för transaktionen "@Transaction?.Description"
             </MudText>
 
-            <MudText Typo="Typo.subtitle2" Class="mb-2">Snabbval som inte räknas in i inkomst- och utgiftssummor</MudText>
-            <div class="d-flex flex-wrap gap-2 mb-4">
-                <MudButton Variant="@(_selectedCategoryId == InternalTransferCategoryId && !_excludeFromTotals ? Variant.Filled : Variant.Outlined)"
-                           Color="Color.Info"
-                           StartIcon="@Icons.Material.Filled.SwapHoriz"
-                           Disabled="@(!InternalTransferCategoryId.HasValue)"
-                           OnClick="SelectInternalTransfer">
-                    Överföring mellan egna konton
-                </MudButton>
-                <MudButton Variant="@(_excludeFromTotals ? Variant.Filled : Variant.Outlined)"
-                           Color="Color.Warning"
-                           StartIcon="@Icons.Material.Filled.RemoveCircleOutline"
-                           OnClick="SelectUncategorized">
-                    Övrig utan kategorisering
-                </MudButton>
-            </div>
+            <QuickCategorySelector Categories="_categories"
+                                   SelectedCategoryId="_selectedCategoryId"
+                                   ExcludeFromTotals="_excludeFromTotals"
+                                   OnCategorySelected="SelectCategory"
+                                   OnInternalTransferSelected="SelectInternalTransfer"
+                                   OnUncategorizedSelected="SelectUncategorized" />
 
-            @if (_categories.Any())
+            @if (_categories.Any() && _selectedCategoryId > 0)
             {
-                <div class="d-flex flex-wrap gap-2">
-                    @foreach (var category in _categories.OrderBy(c => c.Name))
-                    {
-                        var isSelected = !_excludeFromTotals && _selectedCategoryId == category.CategoryId;
-                        <MudChip T="string" 
-                                 Color="@(isSelected ? Color.Primary : Color.Default)"
-                                 Variant="@(isSelected ? Variant.Filled : Variant.Outlined)"
-                                 OnClick="@(() => SelectCategory(category.CategoryId))"
-                                 Style="@($"border-color: {category.Color}; {(isSelected ? $"background-color: {category.Color}; color: white;" : "")}")">
-                            <MudIcon Icon="@Icons.Material.Filled.Circle" Style="@($"color: {category.Color};")" Size="Size.Small" Class="mr-1" />
-                            @category.Name
-                        </MudChip>
-                    }
-                </div>
-
-                @if (_selectedCategoryId > 0)
+                <MudDivider Class="my-4" />
+                <MudSwitch @bind-Value="_createRule"
+                          Label="Skapa regel för liknande transaktioner"
+                          Color="Color.Primary" />
+                @if (_createRule)
                 {
-                    <MudDivider Class="my-4" />
-                    <MudSwitch @bind-Value="_createRule" 
-                              Label="Skapa regel för liknande transaktioner" 
-                              Color="Color.Primary" />
-                    @if (_createRule)
-                    {
-                        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-2">
-                            En regel kommer att skapas så att framtida transaktioner med liknande beskrivning automatiskt kategoriseras.
-                        </MudText>
-                    }
+                    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-2">
+                        En regel kommer att skapas så att framtida transaktioner med liknande beskrivning automatiskt kategoriseras.
+                    </MudText>
                 }
-            }
-            else
-            {
-                <MudAlert Severity="Severity.Info">Inga kategorier tillgängliga. Skapa kategorier först.</MudAlert>
             }
         }
     </DialogContent>
@@ -104,8 +72,6 @@
     private int _selectedCategoryId = 0;
     private bool _createRule = false;
     private bool _excludeFromTotals;
-    private int? InternalTransferCategoryId => _categories.FirstOrDefault(c => c.IsInternalTransferCategory)?.CategoryId;
-
     protected override async Task OnInitializedAsync()
     {
         await LoadCategories();
@@ -143,14 +109,11 @@
         _excludeFromTotals = false;
     }
 
-    private void SelectInternalTransfer()
+    private void SelectInternalTransfer(int categoryId)
     {
-        if (InternalTransferCategoryId is int categoryId)
-        {
-            _selectedCategoryId = categoryId;
-            _excludeFromTotals = false;
-            _createRule = false;
-        }
+        _selectedCategoryId = categoryId;
+        _excludeFromTotals = false;
+        _createRule = false;
     }
 
     private void SelectUncategorized()
