@@ -1,5 +1,5 @@
 {
-  "UpdatedAtUtc": "2026-12-07T05:26:00.1394262+00:00",
+  "UpdatedAtUtc": "2026-12-14T05:30:03.530596+00:00",
   "Vulnerabilities": {
     "microsoft.data.odata": [
       {
@@ -2398,6 +2398,11 @@
         "severity": 1,
         "versions": "[1.1.0, 1.1.3)",
         "url": "https://github.com/advisories/GHSA-ch6p-4jcm-h8vh"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.3.0, 2.3.14]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
       }
     ],
     "microsoft.aspnetcore.server.weblistener": [
@@ -3755,6 +3760,91 @@
         "severity": 1,
         "versions": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.linux-arm64": [
@@ -4272,6 +4362,91 @@
         "severity": 1,
         "versions": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.linux-musl-arm64": [
@@ -4784,6 +4959,91 @@
         "severity": 1,
         "versions": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.linux-musl-x64": [
@@ -5301,6 +5561,91 @@
         "severity": 1,
         "versions": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.linux-x64": [
@@ -5833,6 +6178,91 @@
         "severity": 1,
         "versions": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.osx-x64": [
@@ -6350,6 +6780,91 @@
         "severity": 1,
         "versions": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.win-arm": [
@@ -7264,6 +7779,96 @@
         "severity": 1,
         "versions": "[10.0.0, 10.0.14]",
         "url": "https://github.com/advisories/GHSA-3893-7fxc-qvff"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-7r29-2rcm-vc52"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.win-x86": [
@@ -7836,6 +8441,96 @@
         "severity": 1,
         "versions": "[10.0.0, 10.0.14]",
         "url": "https://github.com/advisories/GHSA-3893-7fxc-qvff"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-7r29-2rcm-vc52"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.windowsdesktop.app.ref": [
@@ -9266,6 +9961,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "microsoft.netcore.app.runtime.linux-arm64": [
@@ -9803,6 +10558,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "microsoft.netcore.app.runtime.linux-musl-arm64": [
@@ -10340,6 +11155,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "microsoft.netcore.app.runtime.linux-musl-x64": [
@@ -10872,6 +11747,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "microsoft.netcore.app.runtime.linux-x64": [
@@ -11424,6 +12359,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "microsoft.netcore.app.runtime.osx-x64": [
@@ -11941,6 +12936,36 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "microsoft.netcore.app.runtime.rhel.6-x64": [
@@ -12987,6 +14012,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 3,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v"
+      },
+      {
+        "severity": 3,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9"
       }
     ],
     "microsoft.netcore.app.runtime.win-x64": [
@@ -13639,6 +14724,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 3,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v"
+      },
+      {
+        "severity": 3,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9"
       }
     ],
     "microsoft.netcore.app.runtime.win-x86": [
@@ -14271,6 +15416,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 3,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v"
+      },
+      {
+        "severity": 3,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9"
       }
     ],
     "microsoft.netcore.app.runtime.mono.llvm.aot.linux-arm64": [
@@ -15311,6 +16516,66 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "microsoft.netcore.app.runtime.tvos-arm64": [
@@ -15613,6 +16878,16 @@
         "severity": 1,
         "versions": "[4.3.0, 4.3.0]",
         "url": "https://github.com/advisories/GHSA-ch6p-4jcm-h8vh"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-8965-ccpx-x224"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-8965-ccpx-x224"
       }
     ],
     "system.net.security": [
@@ -15865,6 +17140,11 @@
         "severity": 1,
         "versions": "[1.1.0, 1.1.3)",
         "url": "https://github.com/advisories/GHSA-ch6p-4jcm-h8vh"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.3.0, 2.3.14]",
+        "url": "https://github.com/advisories/GHSA-ffhp-5cmr-mj35"
       }
     ],
     "microsoft.aspnetcore.mvc.formatters.xml": [
@@ -15907,6 +17187,11 @@
         "severity": 1,
         "versions": "[1.1.0, 1.1.3)",
         "url": "https://github.com/advisories/GHSA-ch6p-4jcm-h8vh"
+      },
+      {
+        "severity": 1,
+        "versions": "[2.3.0, 2.3.14]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
       }
     ],
     "microsoft.aspnetcore.mvc.localization": [
@@ -17294,6 +18579,96 @@
         "severity": 1,
         "versions": "[10.0.0, 10.0.14]",
         "url": "https://github.com/advisories/GHSA-3893-7fxc-qvff"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-7r29-2rcm-vc52"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.linux-musl-arm": [
@@ -17766,6 +19141,91 @@
         "severity": 1,
         "versions": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "microsoft.aspnetcore.app.runtime.osx-arm64": [
@@ -18203,6 +19663,91 @@
         "severity": 1,
         "versions": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c35g-x539-955v"
+      },
+      {
+        "severity": 0,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 0,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+      },
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
       }
     ],
     "jquery": [
@@ -19859,6 +21404,26 @@
         "severity": 3,
         "versions": "[2.6.0, 2.6.1)",
         "url": "https://github.com/advisories/GHSA-w5f4-fx9m-m4q7"
+      },
+      {
+        "severity": 3,
+        "versions": "(, 2.5.14)",
+        "url": "https://github.com/advisories/GHSA-4jrm-58g5-fxfv"
+      },
+      {
+        "severity": 3,
+        "versions": "[2.6.0-rc, 2.6.5)",
+        "url": "https://github.com/advisories/GHSA-4jrm-58g5-fxfv"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.6.0-rc, 2.6.5)",
+        "url": "https://github.com/advisories/GHSA-cq3q-3qc2-2cpx"
+      },
+      {
+        "severity": 2,
+        "versions": "(, 2.5.14)",
+        "url": "https://github.com/advisories/GHSA-cq3q-3qc2-2cpx"
       }
     ],
     "microsoft.native.quic.msquic.schannel": [
@@ -19921,6 +21486,26 @@
         "severity": 1,
         "versions": "[2.6.0, 2.6.3)",
         "url": "https://github.com/advisories/GHSA-2mxg-prvg-9jfg"
+      },
+      {
+        "severity": 3,
+        "versions": "(, 2.5.14)",
+        "url": "https://github.com/advisories/GHSA-4jrm-58g5-fxfv"
+      },
+      {
+        "severity": 3,
+        "versions": "[2.6.0-rc, 2.6.5)",
+        "url": "https://github.com/advisories/GHSA-4jrm-58g5-fxfv"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.6.0-rc, 2.6.5)",
+        "url": "https://github.com/advisories/GHSA-cq3q-3qc2-2cpx"
+      },
+      {
+        "severity": 2,
+        "versions": "(, 2.5.14)",
+        "url": "https://github.com/advisories/GHSA-cq3q-3qc2-2cpx"
       }
     ],
     "microsoft.netcore.app.runtime.osx-arm64": [
@@ -20393,6 +21978,36 @@
         "severity": 1,
         "versions": "[6.0.0, 6.0.3)",
         "url": "https://github.com/advisories/GHSA-5v8v-66v8-mwm7"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "nuget.commands": [
@@ -21527,6 +23142,26 @@
         "severity": 1,
         "versions": "[11.0.0-preview.1.26104.118, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-cpw3-h88j-9f6x"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
       }
     ],
     "csla": [
@@ -21775,6 +23410,16 @@
         "severity": 2,
         "versions": "[10.0.0, 10.0.2]",
         "url": "https://github.com/advisories/GHSA-qvhc-9v3j-5rfw"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-8r59-977p-9r4v"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-8r59-977p-9r4v"
       }
     ],
     "microsoft.extensions.caching.memory": [
@@ -22393,6 +24038,11 @@
         "severity": 2,
         "versions": "(, 9.0.607501)",
         "url": "https://github.com/advisories/GHSA-hpw7-8qpc-34p3"
+      },
+      {
+        "severity": 1,
+        "versions": "[1.0.3-preview5.19228.1, 10.0.745401)",
+        "url": "https://github.com/advisories/GHSA-jfx5-jp5x-pm67"
       }
     ],
     "dotnet-dump": [
@@ -22400,6 +24050,11 @@
         "severity": 2,
         "versions": "(, 9.0.607501)",
         "url": "https://github.com/advisories/GHSA-hpw7-8qpc-34p3"
+      },
+      {
+        "severity": 1,
+        "versions": "[1.0.3-preview5.19228.1, 10.0.745401)",
+        "url": "https://github.com/advisories/GHSA-jfx5-jp5x-pm67"
       }
     ],
     "dotnet-debugger-extensions": [
@@ -22407,6 +24062,11 @@
         "severity": 2,
         "versions": "(, 9.0.607601)",
         "url": "https://github.com/advisories/GHSA-hpw7-8qpc-34p3"
+      },
+      {
+        "severity": 1,
+        "versions": "[8.0.550103, 10.0.745403)",
+        "url": "https://github.com/advisories/GHSA-jfx5-jp5x-pm67"
       }
     ],
     "razorengine": [
@@ -22450,6 +24110,21 @@
         "severity": 1,
         "versions": "[3.2.0, 3.8.2)",
         "url": "https://github.com/advisories/GHSA-rpq8-q44m-2rpg"
+      },
+      {
+        "severity": 1,
+        "versions": "(, 3.16.0)",
+        "url": "https://github.com/advisories/GHSA-699m-v2jh-245p"
+      },
+      {
+        "severity": 1,
+        "versions": "[4.0.0, 4.15.0]",
+        "url": "https://github.com/advisories/GHSA-699m-v2jh-245p"
+      },
+      {
+        "severity": 1,
+        "versions": "[4.16.0, 4.16.1)",
+        "url": "https://github.com/advisories/GHSA-699m-v2jh-245p"
       }
     ],
     "microsoft.identity.abstractions": [
@@ -40077,6 +41752,36 @@
         "severity": 2,
         "versions": "[3.0.0-alpha.1, 3.0.0-beta.1]",
         "url": "https://github.com/advisories/GHSA-j73w-8hfr-4gc9"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.8.5, 2.8.5]",
+        "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.9.4, 2.9.4]",
+        "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.10.5, 2.10.7]",
+        "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.11.0, 2.11.4]",
+        "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g"
+      },
+      {
+        "severity": 2,
+        "versions": "[3.0.0-beta.2, 3.0.2]",
+        "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g"
+      },
+      {
+        "severity": 2,
+        "versions": "[3.1.0-alpha.1, 3.1.0-beta.1]",
+        "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g"
       }
     ],
     "alastairlundy.cliinvoke": [
@@ -40084,6 +41789,11 @@
         "severity": 2,
         "versions": "[2.0.0-alpha.1, 2.0.0]",
         "url": "https://github.com/advisories/GHSA-j73w-8hfr-4gc9"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.0.2, 2.0.2]",
+        "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g"
       }
     ],
     "cliinvoke.specializations": [
@@ -40929,6 +42639,11 @@
         "severity": 1,
         "versions": "[11.0.0-rc.1.26425.128, 11.0.0-rc.3.26522.148]",
         "url": "https://github.com/advisories/GHSA-m28h-pj36-4364"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
       }
     ],
     "system.formats.cbor": [
@@ -40951,6 +42666,16 @@
         "severity": 1,
         "versions": "[11.0.0-0, 11.0.0)",
         "url": "https://github.com/advisories/GHSA-vmv3-wvjp-wqpj"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
       }
     ],
     "aspire.hosting.apphost": [
@@ -41443,6 +43168,119 @@
         "severity": 3,
         "versions": "(, 6.10.6.2]",
         "url": "https://github.com/advisories/GHSA-6r7c-6w96-8pvw"
+      }
+    ],
+    "microsoft.identity.web.owin": [
+      {
+        "severity": 1,
+        "versions": "(, 3.16.0)",
+        "url": "https://github.com/advisories/GHSA-699m-v2jh-245p"
+      },
+      {
+        "severity": 1,
+        "versions": "[4.0.0, 4.15.0]",
+        "url": "https://github.com/advisories/GHSA-699m-v2jh-245p"
+      },
+      {
+        "severity": 1,
+        "versions": "[4.16.0, 4.16.1)",
+        "url": "https://github.com/advisories/GHSA-699m-v2jh-245p"
+      }
+    ],
+    "microsoft.aspnetcore.grpc.jsontranscoding": [
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-r8j6-g85r-97q8"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-r8j6-g85r-97q8"
+      }
+    ],
+    "microsoft.aspnetcore.identity.entityframeworkcore": [
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      }
+    ],
+    "microsoft.extensions.identity.core": [
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      },
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      },
+      {
+        "severity": 2,
+        "versions": "[2.3.0, 2.3.14]",
+        "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+      }
+    ],
+    "microsoft.dotnet.web.projecttemplates.10.0": [
+      {
+        "severity": 1,
+        "versions": "[10.0.0, 10.0.16)",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      }
+    ],
+    "microsoft.dotnet.web.projecttemplates.11.0": [
+      {
+        "severity": 1,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc"
+      }
+    ],
+    "microsoft.bcl.cryptography": [
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+      }
+    ],
+    "microsoft.aspnetcore.mvc.newtonsoftjson": [
+      {
+        "severity": 2,
+        "versions": "[10.0.0, 10.0.15]",
+        "url": "https://github.com/advisories/GHSA-ffhp-5cmr-mj35"
+      },
+      {
+        "severity": 2,
+        "versions": "[11.0.0, 11.0.0]",
+        "url": "https://github.com/advisories/GHSA-ffhp-5cmr-mj35"
+      }
+    ],
+    "dotnet-debug": [
+      {
+        "severity": 1,
+        "versions": "[0.0.710501, 0.0.745403)",
+        "url": "https://github.com/advisories/GHSA-jfx5-jp5x-pm67"
       }
     ]
   }
