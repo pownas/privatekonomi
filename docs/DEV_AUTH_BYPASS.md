@@ -1,5 +1,7 @@
 # Tillfälligt Inaktivera Autentisering för Gemensamma Sparmål (Development)
 
+> Historisk guide. Webbappen kräver nu inloggning även i utvecklingsmiljö. `DevDisableAuth` används inte längre.
+
 ## Översikt
 
 För att snabba upp testningen under utveckling kan autentiseringen för gemensamma sparmål tillfälligt inaktiveras. Detta gör att du inte behöver logga in varje gång applikationen startas om under utvecklingsarbetet.

@@ -174,6 +174,7 @@ public class PrivatekonomyContext : IdentityDbContext<ApplicationUser>
         builder.Entity<BankSource>(entity =>
         {
             entity.HasKey(e => e.BankSourceId);
+            entity.Property(e => e.HouseholdId).IsConcurrencyToken();
             entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
             entity.Property(e => e.Color).IsRequired().HasMaxLength(7);
             entity.Property(e => e.Logo).HasMaxLength(500);

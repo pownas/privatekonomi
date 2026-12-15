@@ -202,22 +202,28 @@ public class TransactionServiceTests : IDisposable
         {
             Amount = 100m,
             Date = transactionDate,
-            Description = "Time should be stripped"
+            Description = "Time should be stripped",
+            UserId = "another-user"
         };
 
         // Act
-        var createdTransaction = await _transactionService.CreateTransactionAsync(transaction);
+        var createdTransaction = await ForUser("owner").CreateTransactionAsync(transaction);
 
         // Assert
         Assert.AreEqual(transactionDate.Date, createdTransaction.Date);
         Assert.AreEqual(TimeSpan.Zero, createdTransaction.Date.TimeOfDay);
+        Assert.AreEqual("owner", (await _context.Transactions.SingleAsync()).UserId);
     }
 
     [TestMethod]
     public async Task CreateTransactionAsyncInheritsHouseholdFromLinkedAccount()
     {
-        var household = new Household { Name = "Gemensamt hushåll" };
-        var account = new BankSource { Name = "Gemensamt konto", Household = household };
+        var household = new Household
+        {
+            Name = "Gemensamt hushåll",
+            Members = [new HouseholdMember { Name = "Ägare", UserId = "owner", IsActive = true }]
+        };
+        var account = new BankSource { Name = "Gemensamt konto", Household = household, UserId = "owner" };
         _context.Households.Add(household);
         _context.BankSources.Add(account);
         await _context.SaveChangesAsync();
@@ -230,10 +236,46 @@ public class TransactionServiceTests : IDisposable
             Description = "Ny kontotransaktion"
         };
 
-        var created = await _transactionService.CreateTransactionAsync(transaction);
+        var created = await ForUser("owner").CreateTransactionAsync(transaction);
 
         Assert.AreEqual(household.HouseholdId, created.HouseholdId);
+
+        household.Members.Single().IsActive = false;
+        await _context.SaveChangesAsync();
+        var next = await ForUser("owner").CreateTransactionAsync(new Transaction
+        {
+            BankSourceId = account.BankSourceId, Amount = 50m, Description = "Personlig transaktion"
+        });
+        Assert.IsNull(next.HouseholdId);
+        Assert.AreEqual("owner", next.UserId);
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() => ForUser("owner").CreateTransactionAsync(
+            new Transaction { BankSourceId = account.BankSourceId, HouseholdId = household.HouseholdId }));
     }
+
+    [TestMethod]
+    public async Task AnonymousAndOtherUsersCannotReadOrChangeTransactions()
+    {
+        var account = new BankSource { Name = "Bobs konto", UserId = "bob" };
+        var transaction = new Transaction { BankSource = account, UserId = "bob", Amount = 100m, Description = "Bobs köp" };
+        _context.Transactions.Add(transaction);
+        await _context.SaveChangesAsync();
+        var anonymous = ForUser(null);
+        var alice = ForUser("alice");
+        Assert.IsFalse((await anonymous.GetAllTransactionsAsync()).Any());
+        Assert.IsNull(await alice.GetTransactionByIdAsync(transaction.TransactionId));
+        Assert.IsNotNull(await ForUser("bob").GetTransactionByIdAsync(transaction.TransactionId));
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() => anonymous.CreateTransactionAsync(new Transaction()));
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() =>
+            alice.CreateTransactionAsync(new Transaction { BankSourceId = account.BankSourceId }));
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
+            alice.UpdateTransactionAsync(new Transaction { TransactionId = transaction.TransactionId, Amount = 99m }));
+        await alice.DeleteTransactionAsync(transaction.TransactionId);
+        Assert.AreEqual(100m, (await _context.Transactions.AsNoTracking().SingleAsync()).Amount);
+    }
+
+    private TransactionService ForUser(string? userId) => new(_contextFactory, _mockCategoryRuleService.Object,
+        _mockAuditLogService.Object, Mock.Of<ICurrentUserService>(service =>
+            service.IsAuthenticated == (userId != null) && service.UserId == userId));
 
     [TestMethod]
     public async Task UpdateTransactionCategoriesAsyncStoresAndClearsTotalsExclusion()

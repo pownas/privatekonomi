@@ -156,6 +156,25 @@ else
         }
     </MudPaper>
 
+    @if (_sharedAccounts.Count > 0)
+    {
+        <MudPaper Class="pa-4 mb-4">
+            <MudText Typo="Typo.h6">Konton delade med mig</MudText>
+            <MudText Typo="Typo.body2">Kontona är skrivskyddade och ingår inte i ditt eget saldo.</MudText>
+            <MudSimpleTable Dense="true">
+                <thead>
+                    <tr><th>Konto</th><th>Saldo</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var account in _sharedAccounts)
+                    {
+                        <tr><td>@account.Name</td><td>@account.Balance.ToString("N2") @account.Currency</td></tr>
+                    }
+                </tbody>
+            </MudSimpleTable>
+        </MudPaper>
+    }
+
     <MudPaper Class="pa-4">
         <MudText Typo="Typo.h6" Class="mb-2">Information om kontotyper</MudText>
         <MudText Typo="Typo.body2" Class="mb-2">
@@ -177,6 +196,7 @@ else
 @code {
     private bool _loading = true;
     private List<BankSource>? _accounts;
+    private IReadOnlyList<SharedBankAccount> _sharedAccounts = [];
     private Dictionary<string, List<BankSource>> _accountsByType = new();
     private decimal _totalAccountBalance;
     private int _institutionCount;
@@ -193,6 +213,7 @@ else
         {
             var accounts = await BankSourceService.GetAllBankSourcesAsync();
             _accounts = accounts.ToList();
+            _sharedAccounts = await BankSourceService.GetSharedAccountsAsync();
 
             _totalAccountBalance = _accounts.Sum(a => a.CurrentBalance);
             _institutionCount = _accounts
@@ -210,6 +231,7 @@ else
         {
             Snackbar.Add($"Fel vid laddning av konton: {ex.Message}", Severity.Error);
             _accounts = new List<BankSource>();
+            _sharedAccounts = [];
         }
         finally
         {

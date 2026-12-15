@@ -51,6 +51,14 @@ public abstract class BankApiServiceBase : IBankApiService
 
         try
         {
+            var account = await Context.BankSources.AsNoTracking()
+                .FirstOrDefaultAsync(bankSource => bankSource.BankSourceId == connection.BankSourceId);
+            if (account is null || string.IsNullOrWhiteSpace(account.UserId))
+            {
+                result.Errors.Add("Bankkontot måste ha en ägare innan transaktioner kan importeras.");
+                return result;
+            }
+
             // Fetch transactions from bank API
             var apiTransactions = await GetTransactionsAsync(connection, accountId, fromDate, toDate);
             
@@ -62,6 +70,13 @@ public abstract class BankApiServiceBase : IBankApiService
 
             // Convert to internal Transaction model
             var transactions = apiTransactions.Select(MapToTransaction).ToList();
+            foreach (var transaction in transactions)
+            {
+                transaction.UserId = account.UserId;
+                transaction.BankSourceId = account.BankSourceId;
+                transaction.HouseholdId = account.HouseholdId;
+                transaction.Imported = true;
+            }
 
             // Find duplicates if needed
             if (skipDuplicates)
@@ -72,15 +87,8 @@ public abstract class BankApiServiceBase : IBankApiService
             }
 
             // Import non-duplicate transactions
-            var householdId = await Context.BankSources
-                .Where(bankSource => bankSource.BankSourceId == connection.BankSourceId)
-                .Select(bankSource => bankSource.HouseholdId)
-                .FirstOrDefaultAsync();
             foreach (var transaction in transactions)
             {
-                transaction.BankSourceId = connection.BankSourceId;
-                transaction.HouseholdId = householdId;
-                transaction.Imported = true;
                 Context.Transactions.Add(transaction);
             }
 
@@ -149,11 +157,18 @@ public abstract class BankApiServiceBase : IBankApiService
     protected virtual async Task<List<Transaction>> FindDuplicatesAsync(List<Transaction> transactions)
     {
         var duplicates = new List<Transaction>();
-        var existingTransactions = await Context.Transactions.ToListAsync();
+        if (transactions.Count == 0)
+            return duplicates;
+        var accountId = transactions[0].BankSourceId;
+        var userId = transactions[0].UserId;
+        var existingTransactions = await Context.Transactions
+            .Where(transaction => transaction.BankSourceId == accountId && transaction.UserId == userId)
+            .ToListAsync();
 
         foreach (var transaction in transactions)
         {
-            var isDuplicate = existingTransactions.Any(existing => IsDuplicate(transaction, existing));
+            var isDuplicate = existingTransactions.Any(existing =>
+                existing.UserId == transaction.UserId && IsDuplicate(transaction, existing));
             if (isDuplicate)
             {
                 duplicates.Add(transaction);

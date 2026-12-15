@@ -65,6 +65,10 @@ builder.Services.AddAuthentication(options =>
     .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, LegacyDenyAuthenticationHandler>(
         ApiAuthentication.LegacyDenyScheme, _ => { })
     .AddBearerToken(ApiAuthentication.Scheme);
+builder.Services.AddAuthorizationBuilder()
+    .SetFallbackPolicy(new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder(ApiAuthentication.LegacyDenyScheme)
+        .RequireAuthenticatedUser()
+        .Build());
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
 {
     options.SignIn.RequireConfirmedAccount = builder.Configuration.GetValue<bool?>("Authentication:RequireConfirmedAccount")
@@ -137,7 +141,8 @@ builder.Services.AddSingleton<IOAuthStateService, OAuthStateService>();
 
 // HTTP context accessor for current user service
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<ICurrentUserService, ApiCurrentUserService>();
+builder.Services.AddScoped<ApiCurrentUserService>();
+builder.Services.AddScoped<ICurrentUserService>(services => services.GetRequiredService<ApiCurrentUserService>());
 
 // Register bank API services and dependencies
 builder.Services.AddBankApiServices(builder.Configuration);
@@ -229,11 +234,11 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 // Map Aspire default endpoints (health checks, etc.)
-app.MapDefaultEndpoints();
+app.MapDefaultEndpoints(allowAnonymous: true);
 app.MapGet("/internal/health", (HttpContext context) =>
     context.Connection.RemoteIpAddress is { } address && System.Net.IPAddress.IsLoopback(address)
         ? Results.Ok()
-        : Results.NotFound());
+        : Results.NotFound()).AllowAnonymous();
 
 app.MapControllers();
 
