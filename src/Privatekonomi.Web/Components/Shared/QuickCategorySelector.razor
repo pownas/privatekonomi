@@ -1,0 +1,72 @@
+@using Privatekonomi.Core.Models
+
+<MudText Typo="Typo.subtitle2" Class="mb-2">Snabbval som inte räknas in i inkomst- och utgiftssummor:</MudText>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <MudButton Variant="@(SelectedCategoryId == InternalTransferCategoryId && !ExcludeFromTotals ? Variant.Filled : Variant.Outlined)"
+               Color="Color.Info"
+               StartIcon="@Icons.Material.Filled.SwapHoriz"
+               Disabled="@(!InternalTransferCategoryId.HasValue)"
+               OnClick="SelectInternalTransfer">
+        Överföring mellan egna konton
+    </MudButton>
+    <MudButton Variant="@(ExcludeFromTotals ? Variant.Filled : Variant.Outlined)"
+               Color="Color.Warning"
+               StartIcon="@Icons.Material.Filled.RemoveCircleOutline"
+               OnClick="OnUncategorizedSelected">
+        Övrig utan kategorisering
+    </MudButton>
+</div>
+
+@if (Categories.Any())
+{
+    <MudText Typo="Typo.subtitle2" Class="mb-2">Välj kategori:</MudText>
+
+    <div class="d-flex flex-wrap gap-2 mb-4" style="max-height: 300px; overflow-y: auto;">
+        @foreach (var category in Categories.OrderBy(category => category.Name))
+        {
+            var isSelected = !ExcludeFromTotals && SelectedCategoryId == category.CategoryId;
+            <MudChip T="string"
+                     Color="@(isSelected ? Color.Primary : Color.Default)"
+                     Variant="@(isSelected ? Variant.Filled : Variant.Outlined)"
+                     OnClick="@(() => OnCategorySelected.InvokeAsync(category.CategoryId))"
+                     Style="@($"border-color: {category.Color}; {(isSelected ? $"background-color: {category.Color}; color: white;" : "")}")">
+                <MudIcon Icon="@Icons.Material.Filled.Circle" Style="@($"color: {category.Color};")" Size="Size.Small" Class="mr-1" />
+                @category.Name
+            </MudChip>
+        }
+    </div>
+}
+else
+{
+    <MudAlert Severity="Severity.Info">@EmptyCategoryMessage</MudAlert>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyCollection<Category> Categories { get; set; } = Array.Empty<Category>();
+
+    [Parameter]
+    public int? SelectedCategoryId { get; set; }
+
+    [Parameter]
+    public bool ExcludeFromTotals { get; set; }
+
+    [Parameter]
+    public string EmptyCategoryMessage { get; set; } = "Inga kategorier tillgängliga. Skapa kategorier först.";
+
+    [Parameter]
+    public EventCallback<int> OnCategorySelected { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnInternalTransferSelected { get; set; }
+
+    [Parameter]
+    public EventCallback OnUncategorizedSelected { get; set; }
+
+    private int? InternalTransferCategoryId => Categories.FirstOrDefault(category => category.IsInternalTransferCategory)?.CategoryId;
+
+    private Task SelectInternalTransfer() =>
+        InternalTransferCategoryId is int categoryId
+            ? OnInternalTransferSelected.InvokeAsync(categoryId)
+            : Task.CompletedTask;
+}
