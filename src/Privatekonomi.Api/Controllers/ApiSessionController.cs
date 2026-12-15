@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
@@ -15,6 +16,7 @@ public sealed class ApiSessionController(
     SignInManager<ApplicationUser> signInManager) : ControllerBase
 {
     [HttpPost("login")]
+    [AllowAnonymous]
     [EnableRateLimiting("api-login")]
     public async Task<IActionResult> Login(ApiLoginRequest request)
     {

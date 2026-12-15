@@ -10,8 +10,6 @@ public interface ICsvImportService
     /// </summary>
     string? DetectBank(byte[] fileBytes);
 
-    Task<CsvImportResult> ImportCsvAsync(Stream csvStream, string bankName, bool skipDuplicates = true);
-
     /// <summary>
     /// Preview the CSV without saving. Pass <paramref name="userId"/> to scope duplicate detection
     /// to the current user's existing transactions.

@@ -45,11 +45,7 @@ public class TransactionService : ITransactionService
             .Include(t => t.Receipts)
             .AsQueryable();
 
-        // Filter by current user if authenticated
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
+        query = ApplyOwnershipFilter(query);
 
         return await query.OrderByDescending(t => t.Date).ToListAsync();
     }
@@ -75,10 +71,7 @@ public class TransactionService : ITransactionService
         using var context = _contextFactory.CreateDbContext();
         var query = context.Transactions.AsNoTracking().AsQueryable();
 
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
+        query = ApplyOwnershipFilter(query);
 
         if (accountId.HasValue)
         {
@@ -132,13 +125,8 @@ public class TransactionService : ITransactionService
             .Include(t => t.Receipts)
             .AsQueryable();
 
-        // Filter by current user if authenticated
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
-
-        return await query.FirstOrDefaultAsync(t => t.TransactionId == id);
+        var transaction = await ApplyOwnershipFilter(query).FirstOrDefaultAsync(t => t.TransactionId == id);
+        return transaction is not null && CanAccess(transaction) ? transaction : null;
     }
 
     public async Task<Transaction> CreateTransactionAsync(Transaction transaction)
@@ -147,25 +135,33 @@ public class TransactionService : ITransactionService
         // Set audit fields
         transaction.CreatedAt = DateTime.UtcNow;
         
-        // Set user ID for new transactions
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
+        var userId = CurrentUserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            throw new UnauthorizedAccessException("Du måste vara inloggad för att skapa en transaktion.");
+        transaction.UserId = userId;
+
+        if (transaction.BankSourceId.HasValue)
         {
-            transaction.UserId = _currentUserService.UserId;
+            var account = await context.BankSources.AsNoTracking()
+                .FirstOrDefaultAsync(account => account.BankSourceId == transaction.BankSourceId);
+            if (account is null || !string.Equals(account.UserId, userId, StringComparison.Ordinal))
+                throw new UnauthorizedAccessException("Du kan bara använda dina egna konton för nya transaktioner.");
+
+            transaction.HouseholdId = account.HouseholdId ?? transaction.HouseholdId;
         }
 
-        if (transaction.BankSourceId.HasValue && transaction.HouseholdId is null)
+        if (transaction.PocketId.HasValue)
         {
-            var bankSourceQuery = context.BankSources.AsNoTracking()
-                .Where(bankSource => bankSource.BankSourceId == transaction.BankSourceId.Value);
-            if (_currentUserService?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(_currentUserService.UserId))
-            {
-                bankSourceQuery = bankSourceQuery.Where(bankSource => bankSource.UserId == _currentUserService.UserId);
-            }
-
-            transaction.HouseholdId = await bankSourceQuery
-                .Select(bankSource => bankSource.HouseholdId)
+            var pocketOwner = await context.Pockets.AsNoTracking()
+                .Where(pocket => pocket.PocketId == transaction.PocketId)
+                .Select(pocket => pocket.UserId)
                 .FirstOrDefaultAsync();
+            if (!string.Equals(pocketOwner, userId, StringComparison.Ordinal))
+                throw new UnauthorizedAccessException("Du kan bara använda dina egna sparfickor för nya transaktioner.");
         }
+
+        if (!await CanLinkHouseholdAsync(context, transaction.HouseholdId))
+            throw new UnauthorizedAccessException("Du är inte aktiv medlem i det valda hushållet.");
         
         // Auto-categorize based on ML, rules, or similar descriptions if no categories assigned
         if (!transaction.TransactionCategories.Any())
@@ -256,10 +252,14 @@ public class TransactionService : ITransactionService
         using var context = _contextFactory.CreateDbContext();
         var existingTransaction = await context.Transactions
             .FirstOrDefaultAsync(t => t.TransactionId == transaction.TransactionId);
-        if (existingTransaction == null)
+        if (existingTransaction == null || !CanAccess(existingTransaction))
         {
             throw new InvalidOperationException($"Transaction with ID {transaction.TransactionId} not found");
         }
+
+        if (existingTransaction.HouseholdId != transaction.HouseholdId &&
+            !await CanLinkHouseholdAsync(context, transaction.HouseholdId))
+            throw new UnauthorizedAccessException("Du är inte aktiv medlem i det valda hushållet.");
 
         if (existingTransaction.Imported && existingTransaction.Amount != transaction.Amount && !allowImportedAmountChange)
         {
@@ -303,7 +303,7 @@ public class TransactionService : ITransactionService
             .Include(t => t.TransactionCategories)
             .FirstOrDefaultAsync(t => t.TransactionId == id);
 
-        if (transaction == null)
+        if (transaction == null || !CanAccess(transaction))
         {
             throw new InvalidOperationException($"Transaction with ID {id} not found");
         }
@@ -395,7 +395,7 @@ public class TransactionService : ITransactionService
         await _auditLogService.LogTransactionUpdateAsync(
             originalTransaction,
             transaction,
-            userId,
+            _currentUserService?.UserId ?? userId,
             ipAddress);
 
         return transaction;
@@ -405,7 +405,7 @@ public class TransactionService : ITransactionService
     {
         using var context = _contextFactory.CreateDbContext();
         var transaction = await context.Transactions.FindAsync(id);
-        if (transaction != null)
+        if (transaction != null && CanAccess(transaction))
         {
             context.Transactions.Remove(transaction);
             await context.SaveChangesAsync();
@@ -425,11 +425,7 @@ public class TransactionService : ITransactionService
             .Where(t => t.Date >= fromDate && t.Date <= to)
             .AsQueryable();
 
-        // Filter by current user if authenticated
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
+        query = ApplyOwnershipFilter(query);
 
         return await query.OrderByDescending(t => t.Date).ToListAsync();
     }
@@ -452,11 +448,7 @@ public class TransactionService : ITransactionService
             .Where(t => t.Description != null && EF.Functions.Like(t.Description, $"%{prefix}%"))
             .AsQueryable();
 
-        // Filter by current user if authenticated
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
+        query = ApplyOwnershipFilter(query);
 
         var similarTransactions = await query.ToListAsync();
 
@@ -488,11 +480,7 @@ public class TransactionService : ITransactionService
             .Where(t => !t.TransactionCategories.Any())
             .AsQueryable();
 
-        // Filter by current user if authenticated
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
+        query = ApplyOwnershipFilter(query);
 
         return await query.OrderByDescending(t => t.Date).ToListAsync();
     }
@@ -507,7 +495,7 @@ public class TransactionService : ITransactionService
             .Include(t => t.TransactionCategories)
             .FirstOrDefaultAsync(t => t.TransactionId == transactionId);
 
-        if (transaction == null)
+        if (transaction == null || !CanAccess(transaction))
         {
             throw new ArgumentException($"Transaction with ID {transactionId} not found");
         }
@@ -543,11 +531,7 @@ public class TransactionService : ITransactionService
             .Where(t => t.HouseholdId == householdId)
             .AsQueryable();
 
-        // Filter by current user if authenticated
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
+        query = ApplyOwnershipFilter(query);
 
         return await query.OrderByDescending(t => t.Date).ToListAsync();
     }
@@ -565,11 +549,7 @@ public class TransactionService : ITransactionService
             .Where(t => t.HouseholdId == householdId && t.Date >= fromDate && t.Date <= to)
             .AsQueryable();
 
-        // Filter by current user if authenticated
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
+        query = ApplyOwnershipFilter(query);
 
         return await query.OrderByDescending(t => t.Date).ToListAsync();
     }
@@ -606,10 +586,7 @@ public class TransactionService : ITransactionService
                     continue;
                 }
 
-                // Check user ownership if authenticated
-                if (_currentUserService?.IsAuthenticated == true && 
-                    _currentUserService.UserId != null && 
-                    transaction.UserId != _currentUserService.UserId)
+                if (!CanAccess(transaction))
                 {
                     result.FailureCount++;
                     result.FailedIds.Add(id);
@@ -688,10 +665,7 @@ public class TransactionService : ITransactionService
                     continue;
                 }
 
-                // Check user ownership if authenticated
-                if (_currentUserService?.IsAuthenticated == true && 
-                    _currentUserService.UserId != null && 
-                    transaction.UserId != _currentUserService.UserId)
+                if (!CanAccess(transaction))
                 {
                     result.FailureCount++;
                     result.FailedIds.Add(id);
@@ -753,7 +727,7 @@ public class TransactionService : ITransactionService
         if (householdId.HasValue)
         {
             var householdExists = await context.Households.AnyAsync(h => h.HouseholdId == householdId.Value);
-            if (!householdExists)
+            if (!householdExists || !await CanLinkHouseholdAsync(context, householdId))
             {
                 result.Errors.Add($"Household {householdId.Value} not found");
                 return result;
@@ -782,10 +756,7 @@ public class TransactionService : ITransactionService
                     continue;
                 }
 
-                // Check user ownership if authenticated
-                if (_currentUserService?.IsAuthenticated == true && 
-                    _currentUserService.UserId != null && 
-                    transaction.UserId != _currentUserService.UserId)
+                if (!CanAccess(transaction))
                 {
                     result.FailureCount++;
                     result.FailedIds.Add(id);
@@ -831,7 +802,7 @@ public class TransactionService : ITransactionService
             .Where(t => transactionIds.Contains(t.TransactionId))
             .ToListAsync();
 
-        snapshot.TransactionSnapshots = transactions.Select(t => new TransactionSnapshot
+        snapshot.TransactionSnapshots = transactions.Where(CanAccess).Select(t => new TransactionSnapshot
         {
             TransactionId = t.TransactionId,
             HouseholdId = t.HouseholdId,
@@ -900,7 +871,7 @@ public class TransactionService : ITransactionService
                     .Include(t => t.TransactionCategories)
                     .FirstOrDefaultAsync(t => t.TransactionId == txSnapshot.TransactionId);
 
-                if (transaction == null)
+                if (transaction == null || !CanAccess(transaction))
                 {
                     result.FailureCount++;
                     result.FailedIds.Add(txSnapshot.TransactionId);
@@ -957,7 +928,8 @@ public class TransactionService : ITransactionService
             try
             {
                 var transaction = await context.Transactions.FindAsync(txSnapshot.TransactionId);
-                if (transaction == null)
+                if (transaction == null || !CanAccess(transaction) ||
+                    !await CanLinkHouseholdAsync(context, txSnapshot.HouseholdId))
                 {
                     result.FailureCount++;
                     result.FailedIds.Add(txSnapshot.TransactionId);
@@ -982,5 +954,40 @@ public class TransactionService : ITransactionService
         {
             await context.SaveChangesAsync();
         }
+    }
+
+    private string? CurrentUserId =>
+        _currentUserService?.IsAuthenticated == true ? _currentUserService.UserId : null;
+
+    private IQueryable<Transaction> ApplyOwnershipFilter(IQueryable<Transaction> query)
+    {
+        if (_currentUserService is null)
+            return query;
+
+        var userId = CurrentUserId;
+        return string.IsNullOrWhiteSpace(userId) ? query.Where(_ => false) : query.Where(t => t.UserId == userId);
+    }
+
+    private bool CanAccess(Transaction transaction)
+    {
+        var userId = CurrentUserId;
+        return _currentUserService is null || (!string.IsNullOrWhiteSpace(userId) &&
+            string.Equals(transaction.UserId, userId, StringComparison.Ordinal));
+    }
+
+    private async Task<bool> CanLinkHouseholdAsync(PrivatekonomyContext context, int? householdId)
+    {
+        if (!householdId.HasValue || _currentUserService is null)
+            return true;
+
+        var userId = CurrentUserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            return false;
+
+        var memberIds = await context.HouseholdMembers
+            .Where(member => member.HouseholdId == householdId && member.IsActive && member.UserId == userId)
+            .Select(member => member.UserId)
+            .ToListAsync();
+        return memberIds.Contains(userId, StringComparer.Ordinal);
     }
 }

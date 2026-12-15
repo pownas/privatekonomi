@@ -1,8 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Privatekonomi.Api.Services;
-using Privatekonomi.Core.Models;
 using Privatekonomi.Core.Services.DataMigration;
 
 namespace Privatekonomi.Api.Controllers;
@@ -13,14 +11,14 @@ namespace Privatekonomi.Api.Controllers;
 public sealed class DataMigrationController : ControllerBase
 {
     private readonly IDataMigrationService _migrationService;
-    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly ApiCurrentUserService _currentUser;
 
     public DataMigrationController(
         IDataMigrationService migrationService,
-        UserManager<ApplicationUser> userManager)
+        ApiCurrentUserService currentUser)
     {
         _migrationService = migrationService;
-        _userManager = userManager;
+        _currentUser = currentUser;
     }
 
     [HttpPost("preview")]
@@ -30,7 +28,10 @@ public sealed class DataMigrationController : ControllerBase
         [FromBody] DataMigrationRequest request,
         CancellationToken cancellationToken)
     {
-        if (!await IsSystemAdminAsync())
+        var user = await _currentUser.GetValidatedUserAsync();
+        if (user is null)
+            return Unauthorized();
+        if (!user.IsSystemAdmin)
             return Forbid();
 
         var result = await _migrationService.PreviewAsync(request, cancellationToken);
@@ -44,20 +45,13 @@ public sealed class DataMigrationController : ControllerBase
         [FromBody] DataMigrationRequest request,
         CancellationToken cancellationToken)
     {
-        if (!await IsSystemAdminAsync())
+        var user = await _currentUser.GetValidatedUserAsync();
+        if (user is null)
+            return Unauthorized();
+        if (!user.IsSystemAdmin)
             return Forbid();
 
         var result = await _migrationService.MigrateAsync(request, cancellationToken);
         return result.Success ? Ok(result) : BadRequest(result);
-    }
-
-    private async Task<bool> IsSystemAdminAsync()
-    {
-        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-        if (string.IsNullOrWhiteSpace(userId))
-            return false;
-
-        var user = await _userManager.FindByIdAsync(userId);
-        return user?.IsSystemAdmin == true;
     }
 }

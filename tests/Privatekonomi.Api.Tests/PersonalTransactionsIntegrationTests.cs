@@ -66,9 +66,9 @@ public class PersonalTransactionsIntegrationTests
         Assert.AreEqual(HttpStatusCode.NotFound, (await alice.GetAsync($"/api/personal/transactions/{unownedId}")).StatusCode);
         Assert.AreEqual(HttpStatusCode.BadRequest, (await alice.GetAsync("/api/personal/transactions?limit=101")).StatusCode);
         Assert.AreEqual(HttpStatusCode.BadRequest, (await alice.GetAsync("/api/personal/transactions?beforeId=0")).StatusCode);
-        Assert.AreEqual(HttpStatusCode.MethodNotAllowed, (await alice.DeleteAsync($"/api/personal/transactions/{bobId}")).StatusCode);
-        Assert.AreEqual(HttpStatusCode.MethodNotAllowed, (await alice.PutAsJsonAsync($"/api/personal/transactions/{bobId}", new { amount = 999 })).StatusCode);
-        Assert.AreEqual(HttpStatusCode.MethodNotAllowed, (await alice.PostAsJsonAsync("/api/personal/transactions", new { userId = "bob", amount = 999 })).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, (await alice.DeleteAsync($"/api/personal/transactions/{bobId}")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, (await alice.PutAsJsonAsync($"/api/personal/transactions/{bobId}", new { amount = 999 })).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, (await alice.PostAsJsonAsync("/api/personal/transactions", new { userId = "bob", amount = 999 })).StatusCode);
 
         var detail = await alice.GetAsync($"/api/personal/transactions/{aliceIds[0]}");
         Assert.IsTrue(detail.Headers.CacheControl?.NoStore);
@@ -131,14 +131,18 @@ public class PersonalTransactionsIntegrationTests
         await SeedAsync(factory);
         using var client = CreateClient(factory);
         await LoginAsync(client, "alice@example.com");
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await client.PostAsJsonAsync("/api/data-migration/preview", new { })).StatusCode);
 
         using (var scope = factory.Services.CreateScope())
         {
             var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
             var user = (await users.FindByEmailAsync("alice@example.com"))!;
+            user.IsSystemAdmin = true;
             Assert.IsTrue((await users.UpdateSecurityStampAsync(user)).Succeeded);
         }
         Assert.AreEqual(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/personal/transactions")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/data-migration/preview", new { })).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/data-migration", new { })).StatusCode);
 
         await LoginAsync(client, "alice@example.com");
         using (var scope = factory.Services.CreateScope())

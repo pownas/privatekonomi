@@ -1,6 +1,4 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Privatekonomi.Api.Models;
@@ -16,14 +14,13 @@ namespace Privatekonomi.Api.Controllers;
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class PersonalTransactionsController(
     PrivatekonomyContext context,
-    SignInManager<ApplicationUser> signInManager,
-    UserManager<ApplicationUser> users) : ControllerBase
+    ApiCurrentUserService currentUser) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<PersonalTransactionPage>> GetAll(
         [FromQuery] int limit = 50, [FromQuery] int? beforeId = null, CancellationToken cancellationToken = default)
     {
-        var userId = await GetValidUserIdAsync();
+        var userId = (await currentUser.GetValidatedUserAsync())?.Id;
         if (userId == null)
             return Unauthorized();
         if (limit is < 1 or > 100 || beforeId is <= 0)
@@ -55,7 +52,7 @@ public sealed class PersonalTransactionsController(
     [HttpGet("{id:int}")]
     public async Task<ActionResult<PersonalTransactionResponse>> GetById(int id, CancellationToken cancellationToken)
     {
-        var userId = await GetValidUserIdAsync();
+        var userId = (await currentUser.GetValidatedUserAsync())?.Id;
         if (userId == null)
             return Unauthorized();
 
@@ -65,25 +62,6 @@ public sealed class PersonalTransactionsController(
             return NotFound();
 
         return Ok(ToResponse(transaction));
-    }
-
-    private async Task<string?> GetValidUserIdAsync()
-    {
-        if (!Request.IsHttps)
-            return null;
-
-        var ids = User.FindAll(ClaimTypes.NameIdentifier).Select(c => c.Value).ToArray();
-        if (ids.Length != 1 || string.IsNullOrWhiteSpace(ids[0]))
-            return null;
-
-        var user = await signInManager.ValidateSecurityStampAsync(User);
-        if (user == null || !string.Equals(user.Id, ids[0], StringComparison.Ordinal)
-            || !await signInManager.CanSignInAsync(user)
-            || await users.IsLockedOutAsync(user)
-            || await users.GetTwoFactorEnabledAsync(user))
-            return null;
-
-        return user.Id;
     }
 
     private static PersonalTransactionResponse ToResponse(Transaction transaction) => new(

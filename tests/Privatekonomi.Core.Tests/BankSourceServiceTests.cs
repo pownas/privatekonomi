@@ -290,6 +290,51 @@ public class BankSourceServiceTests : IDisposable
     }
 
     [TestMethod]
+    public async Task OnlyActiveMembersSeeSelectedAccountsAndCannotEditThem()
+    {
+        var partner = new HouseholdMember { Name = "Partner", UserId = "partner", IsActive = true };
+        var household = new Household
+        {
+            Name = "Hushåll",
+            Members = [new HouseholdMember { Name = "Ägare", UserId = _testUserId, IsActive = true }, partner]
+        };
+        var shared = new BankSource { Name = "Delat", UserId = _testUserId, Household = household, InitialBalance = 200m };
+        var privateAccount = new BankSource { Name = "Privat", UserId = _testUserId };
+        _context.BankSources.AddRange(shared, privateAccount);
+        _context.Transactions.AddRange(
+            new Transaction { BankSource = shared, UserId = _testUserId, Amount = 30m },
+            new Transaction { BankSource = shared, UserId = "outsider", Amount = 90m });
+        await _context.SaveChangesAsync();
+        var partnerService = new BankSourceService(_context, Mock.Of<ICurrentUserService>(user =>
+            user.IsAuthenticated && user.UserId == "partner"));
+        var outsiderService = new BankSourceService(_context, Mock.Of<ICurrentUserService>(user =>
+            user.IsAuthenticated && user.UserId == "outsider"));
+
+        var summary = (await partnerService.GetSharedAccountsAsync()).Single();
+        Assert.AreEqual("Delat", summary.Name);
+        Assert.AreEqual(170m, summary.Balance);
+        Assert.IsEmpty(await outsiderService.GetSharedAccountsAsync());
+        Assert.IsNull(await partnerService.GetBankSourceByIdAsync(shared.BankSourceId));
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
+            partnerService.UpdateBankSourceAsync(new BankSource { BankSourceId = shared.BankSourceId, Name = "Ändrat" }));
+        await partnerService.DeleteBankSourceAsync(shared.BankSourceId);
+        Assert.IsTrue(await _context.BankSources.AnyAsync(account => account.BankSourceId == shared.BankSourceId));
+
+        var ownerService = new BankSourceService(_context, Mock.Of<ICurrentUserService>(user =>
+            user.IsAuthenticated && user.UserId == _testUserId));
+        await ownerService.UpdateBankSourceAsync(new BankSource { BankSourceId = shared.BankSourceId, Name = "Delat" });
+        Assert.IsEmpty(await partnerService.GetSharedAccountsAsync());
+
+        await ownerService.UpdateBankSourceAsync(new BankSource
+        {
+            BankSourceId = shared.BankSourceId, Name = "Delat", HouseholdId = household.HouseholdId
+        });
+        partner.IsActive = false;
+        await _context.SaveChangesAsync();
+        Assert.IsEmpty(await partnerService.GetSharedAccountsAsync());
+    }
+
+    [TestMethod]
     public void HouseholdAccountMigrationIsDiscoverable()
     {
         var options = new DbContextOptionsBuilder<PrivatekonomyContext>()

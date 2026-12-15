@@ -27,7 +27,13 @@ Listan returnerar en sida med transaktioner och `nextBeforeId` när fler poster 
 
 ## Inaktiva äldre routes
 
-Äldre API-controllers returnerar normalt HTTP 403 även om anropet har en personlig API-token. Detta omfattar bland annat konton, transaktioner, bankkopplingar och notifieringar. Bankens OAuth-callback är också spärrad. Äldre route-exempel i feature- och implementationdokument är inte instruktioner för ett fungerande API-flöde.
+API:t nekar åtkomst som standard. Inloggning, versionsmetadata och driftprober är uttryckliga undantag. Äldre rutter returnerar normalt HTTP 401 även om anropet har en personlig API-token. Det gäller bland annat konton, transaktioner, bankkopplingar, notifieringar och bankens OAuth-callback. Äldre ruttexempel i andra guider beskriver inte ett fungerande API-flöde.
+
+## Kontodelning i webbappen
+
+Logga in i webbappen, öppna **Konton** och välj ett hushåll med din partner i kontots inställningar. Upprepa för varje konto du vill dela, eller för alla dina konton. Aktiva hushållsmedlemmar ser de valda kontonas namn och saldon under **Konton delade med mig**, utan att kunna ändra dem. Välj **Inget hushåll (personligt konto)** för att sluta dela ett konto.
+
+Nya manuella transaktioner och filimporter sparas med ägarens användar-ID. Bankimport använder det kopplade kontots ägare. Delning byter inte ägare och ger inte API-åtkomst till partnerns transaktioner. Äldre rader utan ägare tilldelas inte någon användare automatiskt.
 
 ## Lagring och miljö
 

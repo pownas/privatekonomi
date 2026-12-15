@@ -17,12 +17,12 @@ public class BankSourceService : IBankSourceService
 
     private IQueryable<BankSource> ApplyOwnershipFilter(IQueryable<BankSource> query)
     {
-        if (_currentUserService?.IsAuthenticated != true)
+        if (_currentUserService is null)
         {
             return query;
         }
 
-        var userId = _currentUserService.UserId;
+        var userId = _currentUserService.IsAuthenticated ? _currentUserService.UserId : null;
         return string.IsNullOrWhiteSpace(userId)
             ? query.Where(_ => false)
             : query.Where(b => b.UserId == userId);
@@ -30,22 +30,57 @@ public class BankSourceService : IBankSourceService
 
     public async Task<IEnumerable<BankSource>> GetAllBankSourcesAsync()
     {
-        return await ApplyOwnershipFilter(_context.BankSources)
+        var accounts = await ApplyOwnershipFilter(_context.BankSources)
             .OrderBy(b => b.Name)
             .ToListAsync();
+        return accounts.Where(IsOwner);
     }
 
     public async Task<BankSource?> GetBankSourceByIdAsync(int id)
     {
-        return await ApplyOwnershipFilter(_context.BankSources)
+        var account = await ApplyOwnershipFilter(_context.BankSources)
             .FirstOrDefaultAsync(b => b.BankSourceId == id);
+        return account is not null && IsOwner(account) ? account : null;
+    }
+
+    public async Task<IReadOnlyList<SharedBankAccount>> GetSharedAccountsAsync()
+    {
+        var userId = _currentUserService?.IsAuthenticated == true ? _currentUserService.UserId : null;
+        if (string.IsNullOrWhiteSpace(userId))
+            return [];
+
+        var memberships = await _context.HouseholdMembers.AsNoTracking()
+            .Where(member => member.IsActive && member.UserId == userId)
+            .Select(member => new { member.HouseholdId, member.UserId })
+            .ToListAsync();
+        var householdIds = memberships.Where(member => member.UserId == userId)
+            .Select(member => member.HouseholdId).ToArray();
+        var activeOwners = await _context.HouseholdMembers.AsNoTracking()
+            .Where(member => member.IsActive && member.UserId != null && householdIds.Contains(member.HouseholdId))
+            .Select(member => new { member.HouseholdId, member.UserId })
+            .ToListAsync();
+
+        var accounts = await _context.BankSources.AsNoTracking()
+            .Where(account => account.UserId != null && account.HouseholdId.HasValue &&
+                householdIds.Contains(account.HouseholdId.Value))
+            .Include(account => account.Transactions)
+            .OrderBy(account => account.Name)
+            .ToListAsync();
+        return accounts.Where(account => !string.IsNullOrWhiteSpace(account.UserId) && account.UserId != userId &&
+                activeOwners.Any(member => member.HouseholdId == account.HouseholdId && member.UserId == account.UserId))
+            .Select(account => new SharedBankAccount(account.Name, account.Currency,
+                account.InitialBalance + account.Transactions.Where(transaction => transaction.UserId == account.UserId)
+                    .Sum(transaction => transaction.IsIncome ? transaction.Amount : -transaction.Amount)))
+            .ToArray();
     }
 
     public async Task<BankSource> CreateBankSourceAsync(BankSource bankSource)
     {
-        // Set user ID for new bank sources
-        if (_currentUserService?.IsAuthenticated == true)
+        await EnsureCanShareAsync(bankSource.HouseholdId);
+        if (_currentUserService is not null)
         {
+            if (!_currentUserService.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUserService.UserId))
+                throw new UnauthorizedAccessException("Du måste vara inloggad för att skapa ett konto.");
             bankSource.UserId = _currentUserService.UserId;
         }
         
@@ -58,25 +93,14 @@ public class BankSourceService : IBankSourceService
     {
         var existingBankSource = await ApplyOwnershipFilter(_context.BankSources)
             .FirstOrDefaultAsync(b => b.BankSourceId == bankSource.BankSourceId);
-        if (existingBankSource == null)
+        if (existingBankSource == null || !IsOwner(existingBankSource))
         {
             throw new InvalidOperationException($"Bank source with ID {bankSource.BankSourceId} not found");
         }
 
-        if (bankSource.HouseholdId.HasValue)
-        {
-            var userId = _currentUserService?.IsAuthenticated == true ? _currentUserService.UserId : null;
-            if (string.IsNullOrWhiteSpace(userId) || !await _context.HouseholdMembers.AnyAsync(member =>
-                    member.HouseholdId == bankSource.HouseholdId.Value && member.UserId == userId && member.IsActive))
-            {
-                throw new UnauthorizedAccessException("Endast en aktiv, kopplad hushållsmedlem kan koppla kontot till hushållet.");
-            }
-        }
+        await EnsureCanShareAsync(bankSource.HouseholdId);
 
-        if (_currentUserService?.IsAuthenticated == true)
-        {
-            existingBankSource.UserId = _currentUserService.UserId;
-        }
+        var previousHouseholdId = _context.Entry(existingBankSource).Property(account => account.HouseholdId).OriginalValue;
 
         existingBankSource.Name = bankSource.Name;
         existingBankSource.Color = bankSource.Color;
@@ -93,12 +117,17 @@ public class BankSourceService : IBankSourceService
         existingBankSource.HouseholdId = bankSource.HouseholdId;
         existingBankSource.UpdatedAt = DateTime.UtcNow;
 
-        var accountTransactions = await _context.Transactions
-            .Where(transaction => transaction.BankSourceId == existingBankSource.BankSourceId)
-            .ToListAsync();
-        foreach (var transaction in accountTransactions)
+        if (previousHouseholdId != bankSource.HouseholdId)
         {
-            transaction.HouseholdId = bankSource.HouseholdId;
+            var accountTransactions = await _context.Transactions
+                .Where(transaction => transaction.BankSourceId == existingBankSource.BankSourceId)
+                .ToListAsync();
+            foreach (var transaction in accountTransactions.Where(transaction =>
+                         transaction.UserId == existingBankSource.UserId &&
+                         (bankSource.HouseholdId.HasValue || transaction.HouseholdId == previousHouseholdId)))
+            {
+                transaction.HouseholdId = bankSource.HouseholdId;
+            }
         }
 
         await _context.SaveChangesAsync();
@@ -109,10 +138,30 @@ public class BankSourceService : IBankSourceService
     {
         var bankSource = await ApplyOwnershipFilter(_context.BankSources)
             .FirstOrDefaultAsync(b => b.BankSourceId == id);
-        if (bankSource != null)
+        if (bankSource != null && IsOwner(bankSource))
         {
             _context.BankSources.Remove(bankSource);
             await _context.SaveChangesAsync();
         }
+    }
+
+    private bool IsOwner(BankSource account) =>
+        _currentUserService is null || (_currentUserService.IsAuthenticated &&
+            !string.IsNullOrWhiteSpace(_currentUserService.UserId) && account.UserId == _currentUserService.UserId);
+
+    private async Task EnsureCanShareAsync(int? householdId)
+    {
+        if (!householdId.HasValue)
+            return;
+
+        var userId = _currentUserService?.IsAuthenticated == true ? _currentUserService.UserId : null;
+        if (string.IsNullOrWhiteSpace(userId))
+            throw new UnauthorizedAccessException("Du måste vara inloggad för att dela ett konto.");
+        var memberIds = await _context.HouseholdMembers.AsNoTracking()
+            .Where(member => member.HouseholdId == householdId && member.IsActive && member.UserId == userId)
+            .Select(member => member.UserId)
+            .ToListAsync();
+        if (!memberIds.Contains(userId, StringComparer.Ordinal))
+            throw new UnauthorizedAccessException("Endast en aktiv, kopplad hushållsmedlem kan dela kontot med hushållet.");
     }
 }

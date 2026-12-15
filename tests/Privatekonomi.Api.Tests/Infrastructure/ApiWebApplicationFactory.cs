@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Privatekonomi.Core.Data;
-using Privatekonomi.Core.Services;
 
 namespace Privatekonomi.Api.Tests.Infrastructure;
 
@@ -22,12 +21,6 @@ public class ApiWebApplicationFactory(string databaseName)
 
             services.AddDbContextFactory<PrivatekonomyContext>(o => o.UseInMemoryDatabase(databaseName));
 
-            services.RemoveAll<ICurrentUserService>();
-            services.AddScoped<ICurrentUserService>(_ => new TestCurrentUserService
-            {
-                IsAuthenticated = false,
-                UserId = null
-            });
         });
     }
 }

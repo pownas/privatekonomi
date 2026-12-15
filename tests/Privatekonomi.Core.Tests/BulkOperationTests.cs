@@ -11,6 +11,11 @@ namespace Privatekonomi.Core.Tests;
 [TestClass]
 public class BulkOperationTests
 {
+    private const string OwnerId = "user123";
+
+    private static ICurrentUserService CurrentOwner() =>
+        Mock.Of<ICurrentUserService>(user => user.IsAuthenticated && user.UserId == OwnerId);
+
     private static DbContextOptions<PrivatekonomyContext> CreateInMemoryOptions()
     {
         return new DbContextOptionsBuilder<PrivatekonomyContext>()
@@ -25,22 +30,22 @@ public class BulkOperationTests
         var options = CreateInMemoryOptions();
         var contextFactory = new TestDbContextFactory(options);
         await using var context = new PrivatekonomyContext(options);
-        var mockCurrentUserService = new Mock<ICurrentUserService>();
+        var currentUser = CurrentOwner();
         var mockCategoryRuleService = new Mock<ICategoryRuleService>();
         var mockAuditLogService = new Mock<IAuditLogService>();
 
         var transactions = new List<Transaction>
         {
-            new() { TransactionId = 1, Amount = 100, Description = "Test 1", Date = DateTime.Now },
-            new() { TransactionId = 2, Amount = 200, Description = "Test 2", Date = DateTime.Now },
-            new() { TransactionId = 3, Amount = 300, Description = "Test 3", Date = DateTime.Now }
+            new() { TransactionId = 1, UserId = OwnerId, Amount = 100, Description = "Test 1", Date = DateTime.Now },
+            new() { TransactionId = 2, UserId = OwnerId, Amount = 200, Description = "Test 2", Date = DateTime.Now },
+            new() { TransactionId = 3, UserId = OwnerId, Amount = 300, Description = "Test 3", Date = DateTime.Now }
         };
 
         context.Transactions.AddRange(transactions);
         await context.SaveChangesAsync();
 
         var service = new TransactionService(contextFactory, mockCategoryRuleService.Object, 
-            mockAuditLogService.Object, mockCurrentUserService.Object);
+            mockAuditLogService.Object, currentUser);
 
         // Act
         var result = await service.BulkDeleteTransactionsAsync(new List<int> { 1, 2 });
@@ -60,21 +65,21 @@ public class BulkOperationTests
         var options = CreateInMemoryOptions();
         var contextFactory = new TestDbContextFactory(options);
         await using var context = new PrivatekonomyContext(options);
-        var mockCurrentUserService = new Mock<ICurrentUserService>();
+        var currentUser = CurrentOwner();
         var mockCategoryRuleService = new Mock<ICategoryRuleService>();
         var mockAuditLogService = new Mock<IAuditLogService>();
 
         var transactions = new List<Transaction>
         {
-            new() { TransactionId = 1, Amount = 100, Description = "Test 1", Date = DateTime.Now, IsLocked = true },
-            new() { TransactionId = 2, Amount = 200, Description = "Test 2", Date = DateTime.Now }
+            new() { TransactionId = 1, UserId = OwnerId, Amount = 100, Description = "Test 1", Date = DateTime.Now, IsLocked = true },
+            new() { TransactionId = 2, UserId = OwnerId, Amount = 200, Description = "Test 2", Date = DateTime.Now }
         };
 
         context.Transactions.AddRange(transactions);
         await context.SaveChangesAsync();
 
         var service = new TransactionService(contextFactory, mockCategoryRuleService.Object, 
-            mockAuditLogService.Object, mockCurrentUserService.Object);
+            mockAuditLogService.Object, currentUser);
 
         // Act
         var result = await service.BulkDeleteTransactionsAsync(new List<int> { 1, 2 });
@@ -95,7 +100,7 @@ public class BulkOperationTests
         var options = CreateInMemoryOptions();
         var contextFactory = new TestDbContextFactory(options);
         await using var context = new PrivatekonomyContext(options);
-        var mockCurrentUserService = new Mock<ICurrentUserService>();
+        var currentUser = CurrentOwner();
         var mockCategoryRuleService = new Mock<ICategoryRuleService>();
         var mockAuditLogService = new Mock<IAuditLogService>();
 
@@ -104,15 +109,15 @@ public class BulkOperationTests
 
         var transactions = new List<Transaction>
         {
-            new() { TransactionId = 1, Amount = 100, Description = "Test 1", Date = DateTime.Now },
-            new() { TransactionId = 2, Amount = 200, Description = "Test 2", Date = DateTime.Now }
+            new() { TransactionId = 1, UserId = OwnerId, Amount = 100, Description = "Test 1", Date = DateTime.Now },
+            new() { TransactionId = 2, UserId = OwnerId, Amount = 200, Description = "Test 2", Date = DateTime.Now }
         };
 
         context.Transactions.AddRange(transactions);
         await context.SaveChangesAsync();
 
         var service = new TransactionService(contextFactory, mockCategoryRuleService.Object, 
-            mockAuditLogService.Object, mockCurrentUserService.Object);
+            mockAuditLogService.Object, currentUser);
 
         // Act
         var categories = new List<(int CategoryId, decimal? Amount)> { (1, null) };
@@ -169,24 +174,29 @@ public class BulkOperationTests
         var options = CreateInMemoryOptions();
         var contextFactory = new TestDbContextFactory(options);
         await using var context = new PrivatekonomyContext(options);
-        var mockCurrentUserService = new Mock<ICurrentUserService>();
+        var currentUser = CurrentOwner();
         var mockCategoryRuleService = new Mock<ICategoryRuleService>();
         var mockAuditLogService = new Mock<IAuditLogService>();
 
-        var household = new Household { HouseholdId = 1, Name = "Test Household" };
+        var household = new Household
+        {
+            HouseholdId = 1,
+            Name = "Test Household",
+            Members = [new HouseholdMember { Name = "Owner", UserId = OwnerId, IsActive = true }]
+        };
         context.Households.Add(household);
 
         var transactions = new List<Transaction>
         {
-            new() { TransactionId = 1, Amount = 100, Description = "Test 1", Date = DateTime.Now },
-            new() { TransactionId = 2, Amount = 200, Description = "Test 2", Date = DateTime.Now }
+            new() { TransactionId = 1, UserId = OwnerId, Amount = 100, Description = "Test 1", Date = DateTime.Now },
+            new() { TransactionId = 2, UserId = OwnerId, Amount = 200, Description = "Test 2", Date = DateTime.Now }
         };
 
         context.Transactions.AddRange(transactions);
         await context.SaveChangesAsync();
 
         var service = new TransactionService(contextFactory, mockCategoryRuleService.Object, 
-            mockAuditLogService.Object, mockCurrentUserService.Object);
+            mockAuditLogService.Object, currentUser);
 
         // Act
         var result = await service.BulkLinkToHouseholdAsync(new List<int> { 1, 2 }, 1);
@@ -208,7 +218,7 @@ public class BulkOperationTests
         var options = CreateInMemoryOptions();
         var contextFactory = new TestDbContextFactory(options);
         await using var context = new PrivatekonomyContext(options);
-        var mockCurrentUserService = new Mock<ICurrentUserService>();
+        var currentUser = CurrentOwner();
         var mockCategoryRuleService = new Mock<ICategoryRuleService>();
         var mockAuditLogService = new Mock<IAuditLogService>();
 
@@ -217,14 +227,14 @@ public class BulkOperationTests
 
         var transactions = new List<Transaction>
         {
-            new() { TransactionId = 1, Amount = 100, Description = "Test 1", Date = DateTime.Now, HouseholdId = 1 }
+            new() { TransactionId = 1, UserId = OwnerId, Amount = 100, Description = "Test 1", Date = DateTime.Now, HouseholdId = 1 }
         };
 
         context.Transactions.AddRange(transactions);
         await context.SaveChangesAsync();
 
         var service = new TransactionService(contextFactory, mockCategoryRuleService.Object, 
-            mockAuditLogService.Object, mockCurrentUserService.Object);
+            mockAuditLogService.Object, currentUser);
 
         // Act
         var result = await service.BulkLinkToHouseholdAsync(new List<int> { 1 }, null);
@@ -245,8 +255,7 @@ public class BulkOperationTests
         var options = CreateInMemoryOptions();
         var contextFactory = new TestDbContextFactory(options);
         await using var context = new PrivatekonomyContext(options);
-        var mockCurrentUserService = new Mock<ICurrentUserService>();
-        mockCurrentUserService.Setup(s => s.UserId).Returns("user123");
+        var currentUser = CurrentOwner();
         var mockCategoryRuleService = new Mock<ICategoryRuleService>();
         var mockAuditLogService = new Mock<IAuditLogService>();
 
@@ -259,7 +268,8 @@ public class BulkOperationTests
             Amount = 100, 
             Description = "Test", 
             Date = DateTime.Now,
-            HouseholdId = 5
+            HouseholdId = 5,
+            UserId = OwnerId
         };
         context.Transactions.Add(transaction);
 
@@ -274,7 +284,7 @@ public class BulkOperationTests
         await context.SaveChangesAsync();
 
         var service = new TransactionService(contextFactory, mockCategoryRuleService.Object, 
-            mockAuditLogService.Object, mockCurrentUserService.Object);
+            mockAuditLogService.Object, currentUser);
 
         // Act
         var snapshot = await service.CreateOperationSnapshotAsync(new List<int> { 1 }, 
@@ -298,7 +308,7 @@ public class BulkOperationTests
         var options = CreateInMemoryOptions();
         var contextFactory = new TestDbContextFactory(options);
         await using var context = new PrivatekonomyContext(options);
-        var mockCurrentUserService = new Mock<ICurrentUserService>();
+        var currentUser = CurrentOwner();
         var mockCategoryRuleService = new Mock<ICategoryRuleService>();
         var mockAuditLogService = new Mock<IAuditLogService>();
 
@@ -311,7 +321,8 @@ public class BulkOperationTests
             TransactionId = 1, 
             Amount = 100, 
             Description = "Test", 
-            Date = DateTime.Now
+            Date = DateTime.Now,
+            UserId = OwnerId
         };
         context.Transactions.Add(transaction);
 
@@ -326,7 +337,7 @@ public class BulkOperationTests
         await context.SaveChangesAsync();
 
         var service = new TransactionService(contextFactory, mockCategoryRuleService.Object, 
-            mockAuditLogService.Object, mockCurrentUserService.Object);
+            mockAuditLogService.Object, currentUser);
 
         // Create snapshot before change
         var snapshot = await service.CreateOperationSnapshotAsync(new List<int> { 1 }, 
@@ -391,7 +402,7 @@ public class BulkOperationTests
         var options = CreateInMemoryOptions();
         var contextFactory = new TestDbContextFactory(options);
         await using var context = new PrivatekonomyContext(options);
-        var mockCurrentUserService = new Mock<ICurrentUserService>();
+        var currentUser = CurrentOwner();
         var mockCategoryRuleService = new Mock<ICategoryRuleService>();
         var mockAuditLogService = new Mock<IAuditLogService>();
 
@@ -399,6 +410,7 @@ public class BulkOperationTests
         var transactions = Enumerable.Range(1, 150).Select(i => new Transaction
         {
             TransactionId = i,
+            UserId = OwnerId,
             Amount = i * 10,
             Description = $"Test {i}",
             Date = DateTime.Now.AddDays(-i)
@@ -408,7 +420,7 @@ public class BulkOperationTests
         await context.SaveChangesAsync();
 
         var service = new TransactionService(contextFactory, mockCategoryRuleService.Object, 
-            mockAuditLogService.Object, mockCurrentUserService.Object);
+            mockAuditLogService.Object, currentUser);
 
         var transactionIds = Enumerable.Range(1, 150).ToList();
 
