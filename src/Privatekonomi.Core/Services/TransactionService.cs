@@ -140,6 +140,9 @@ public class TransactionService : ITransactionService
             throw new UnauthorizedAccessException("Du måste vara inloggad för att skapa en transaktion.");
         transaction.UserId = userId;
 
+        if (!await CanLinkHouseholdAsync(context, transaction.HouseholdId))
+            throw new UnauthorizedAccessException("Du är inte aktiv medlem i det valda hushållet.");
+
         if (transaction.BankSourceId.HasValue)
         {
             var account = await context.BankSources.AsNoTracking()
@@ -147,7 +150,8 @@ public class TransactionService : ITransactionService
             if (account is null || !string.Equals(account.UserId, userId, StringComparison.Ordinal))
                 throw new UnauthorizedAccessException("Du kan bara använda dina egna konton för nya transaktioner.");
 
-            transaction.HouseholdId = account.HouseholdId ?? transaction.HouseholdId;
+            if (account.HouseholdId.HasValue && await CanLinkHouseholdAsync(context, account.HouseholdId))
+                transaction.HouseholdId = account.HouseholdId;
         }
 
         if (transaction.PocketId.HasValue)
@@ -160,9 +164,6 @@ public class TransactionService : ITransactionService
                 throw new UnauthorizedAccessException("Du kan bara använda dina egna sparfickor för nya transaktioner.");
         }
 
-        if (!await CanLinkHouseholdAsync(context, transaction.HouseholdId))
-            throw new UnauthorizedAccessException("Du är inte aktiv medlem i det valda hushållet.");
-        
         // Auto-categorize based on ML, rules, or similar descriptions if no categories assigned
         if (!transaction.TransactionCategories.Any())
         {

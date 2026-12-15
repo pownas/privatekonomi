@@ -298,7 +298,11 @@ public class BankSourceServiceTests : IDisposable
             Name = "Hushåll",
             Members = [new HouseholdMember { Name = "Ägare", UserId = _testUserId, IsActive = true }, partner]
         };
-        var shared = new BankSource { Name = "Delat", UserId = _testUserId, Household = household, InitialBalance = 200m };
+        var shared = new BankSource
+        {
+            Name = "Delat 1234-987654", ClearingNumber = "1234", AccountNumber = "987654",
+            UserId = _testUserId, Household = household, InitialBalance = 200m
+        };
         var privateAccount = new BankSource { Name = "Privat", UserId = _testUserId };
         _context.BankSources.AddRange(shared, privateAccount);
         _context.Transactions.AddRange(
@@ -311,7 +315,7 @@ public class BankSourceServiceTests : IDisposable
             user.IsAuthenticated && user.UserId == "outsider"));
 
         var summary = (await partnerService.GetSharedAccountsAsync()).Single();
-        Assert.AreEqual("Delat", summary.Name);
+        Assert.AreEqual("Delat ••••-••••", summary.Name);
         Assert.AreEqual(170m, summary.Balance);
         Assert.IsEmpty(await outsiderService.GetSharedAccountsAsync());
         Assert.IsNull(await partnerService.GetBankSourceByIdAsync(shared.BankSourceId));
@@ -332,6 +336,36 @@ public class BankSourceServiceTests : IDisposable
         partner.IsActive = false;
         await _context.SaveChangesAsync();
         Assert.IsEmpty(await partnerService.GetSharedAccountsAsync());
+    }
+
+    [TestMethod]
+    public async Task StaleAccountEditCannotOverwriteNewerHouseholdLink()
+    {
+        var options = new DbContextOptionsBuilder<PrivatekonomyContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
+        await using var first = new PrivatekonomyContext(options);
+        await using var second = new PrivatekonomyContext(options);
+        var household = new Household
+        {
+            Name = "Nytt hushåll",
+            Members = [new HouseholdMember { Name = "Ägare", UserId = _testUserId, IsActive = true }]
+        };
+        var account = new BankSource { Name = "Konto", UserId = _testUserId };
+        first.AddRange(household, account);
+        await first.SaveChangesAsync();
+        var user = Mock.Of<ICurrentUserService>(service => service.IsAuthenticated && service.UserId == _testUserId);
+
+        await new BankSourceService(second, user).UpdateBankSourceAsync(new BankSource
+        {
+            BankSourceId = account.BankSourceId, Name = account.Name, HouseholdId = household.HouseholdId
+        });
+
+        await Assert.ThrowsExactlyAsync<DbUpdateConcurrencyException>(() =>
+            new BankSourceService(first, user).UpdateBankSourceAsync(new BankSource
+            {
+                BankSourceId = account.BankSourceId, Name = account.Name
+            }));
+        Assert.AreEqual(household.HouseholdId, (await second.BankSources.AsNoTracking().SingleAsync()).HouseholdId);
     }
 
     [TestMethod]

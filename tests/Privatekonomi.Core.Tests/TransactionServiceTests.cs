@@ -239,6 +239,17 @@ public class TransactionServiceTests : IDisposable
         var created = await ForUser("owner").CreateTransactionAsync(transaction);
 
         Assert.AreEqual(household.HouseholdId, created.HouseholdId);
+
+        household.Members.Single().IsActive = false;
+        await _context.SaveChangesAsync();
+        var next = await ForUser("owner").CreateTransactionAsync(new Transaction
+        {
+            BankSourceId = account.BankSourceId, Amount = 50m, Description = "Personlig transaktion"
+        });
+        Assert.IsNull(next.HouseholdId);
+        Assert.AreEqual("owner", next.UserId);
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() => ForUser("owner").CreateTransactionAsync(
+            new Transaction { BankSourceId = account.BankSourceId, HouseholdId = household.HouseholdId }));
     }
 
     [TestMethod]

@@ -68,7 +68,7 @@ public class BankSourceService : IBankSourceService
             .ToListAsync();
         return accounts.Where(account => !string.IsNullOrWhiteSpace(account.UserId) && account.UserId != userId &&
                 activeOwners.Any(member => member.HouseholdId == account.HouseholdId && member.UserId == account.UserId))
-            .Select(account => new SharedBankAccount(account.Name, account.Currency,
+            .Select(account => new SharedBankAccount(GetSharedName(account), account.Currency,
                 account.InitialBalance + account.Transactions.Where(transaction => transaction.UserId == account.UserId)
                     .Sum(transaction => transaction.IsIncome ? transaction.Amount : -transaction.Amount)))
             .ToArray();
@@ -93,14 +93,20 @@ public class BankSourceService : IBankSourceService
     {
         var existingBankSource = await ApplyOwnershipFilter(_context.BankSources)
             .FirstOrDefaultAsync(b => b.BankSourceId == bankSource.BankSourceId);
-        if (existingBankSource == null || !IsOwner(existingBankSource))
+        if (existingBankSource == null)
         {
             throw new InvalidOperationException($"Bank source with ID {bankSource.BankSourceId} not found");
         }
 
+        var entry = _context.Entry(existingBankSource);
+        var ownerId = entry.Property(account => account.UserId).OriginalValue;
+        if (_currentUserService is not null && !string.Equals(ownerId, _currentUserService.UserId, StringComparison.Ordinal))
+            throw new InvalidOperationException($"Bank source with ID {bankSource.BankSourceId} not found");
+
         await EnsureCanShareAsync(bankSource.HouseholdId);
 
-        var previousHouseholdId = _context.Entry(existingBankSource).Property(account => account.HouseholdId).OriginalValue;
+        var previousHouseholdId = entry.Property(account => account.HouseholdId).OriginalValue;
+        existingBankSource.UserId = ownerId;
 
         existingBankSource.Name = bankSource.Name;
         existingBankSource.Color = bankSource.Color;
@@ -148,6 +154,16 @@ public class BankSourceService : IBankSourceService
     private bool IsOwner(BankSource account) =>
         _currentUserService is null || (_currentUserService.IsAuthenticated &&
             !string.IsNullOrWhiteSpace(_currentUserService.UserId) && account.UserId == _currentUserService.UserId);
+
+    private static string GetSharedName(BankSource account)
+    {
+        var name = account.Name;
+        if (!string.IsNullOrWhiteSpace(account.AccountNumber))
+            name = name.Replace(account.AccountNumber, "••••", StringComparison.Ordinal);
+        if (!string.IsNullOrWhiteSpace(account.ClearingNumber))
+            name = name.Replace(account.ClearingNumber, "••••", StringComparison.Ordinal);
+        return name;
+    }
 
     private async Task EnsureCanShareAsync(int? householdId)
     {

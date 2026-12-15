@@ -31,7 +31,7 @@ API:t nekar åtkomst som standard. Inloggning, versionsmetadata och driftprober 
 
 ## Kontodelning i webbappen
 
-Logga in i webbappen, öppna **Konton** och välj ett hushåll med din partner i kontots inställningar. Upprepa för varje konto du vill dela, eller för alla dina konton. Aktiva hushållsmedlemmar ser de valda kontonas namn och saldon under **Konton delade med mig**, utan att kunna ändra dem. Välj **Inget hushåll (personligt konto)** för att sluta dela ett konto.
+Logga in i webbappen, öppna **Konton** och välj ett hushåll med din partner i kontots inställningar. Upprepa för varje konto du vill dela, eller för alla dina konton. Aktiva hushållsmedlemmar ser de valda kontonas namn och saldon under **Konton delade med mig**, utan att kunna ändra dem. Clearing- och kontonummer i namnet maskeras. Välj **Inget hushåll (personligt konto)** för att sluta dela ett konto.
 
 Nya manuella transaktioner och filimporter sparas med ägarens användar-ID. Bankimport använder det kopplade kontots ägare. Delning byter inte ägare och ger inte API-åtkomst till partnerns transaktioner. Äldre rader utan ägare tilldelas inte någon användare automatiskt.
 
