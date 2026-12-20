@@ -186,16 +186,20 @@ public class StartupDataIntegrationTests
                 ? (environment.Equals("Development", StringComparison.OrdinalIgnoreCase) ? "Mock" : "InMemory")
                 : "Sqlite";
             builder.UseSetting("ApiData:Profile", apiProfile);
-            builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(
-                new Dictionary<string, string?>
-                {
-                    ["ApiData:Profile"] = apiProfile,
-                    ["ApiData:SqliteConnectionString"] = "Data Source=:memory:",
-                    ["Storage:SeedTestData"] = (seed && environment.Equals("Development", StringComparison.OrdinalIgnoreCase)).ToString(),
-                    ["DemoUser:Enabled"] = enabled.ToString(),
-                    ["DemoUser:Email"] = Email,
-                    ["DemoUser:Password"] = Password
-                }));
+            builder.ConfigureAppConfiguration((_, configuration) =>
+            {
+                configuration.Sources.Clear();
+                configuration.AddInMemoryCollection(
+                    new Dictionary<string, string?>
+                    {
+                        ["ApiData:Profile"] = apiProfile,
+                        ["ApiData:SqliteConnectionString"] = "Data Source=:memory:",
+                        ["Storage:SeedTestData"] = (seed && environment.Equals("Development", StringComparison.OrdinalIgnoreCase)).ToString(),
+                        ["DemoUser:Enabled"] = enabled.ToString(),
+                        ["DemoUser:Email"] = Email,
+                        ["DemoUser:Password"] = Password
+                    });
+            });
             builder.ConfigureTestServices(services =>
             {
                 services.RemoveAll<DbContextOptions<PrivatekonomyContext>>();

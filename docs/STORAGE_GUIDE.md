@@ -63,6 +63,14 @@ Varje process läser sina egna `appsettings.json` och `appsettings.{Environment}
 I Development och Local läggs även `appsettings.local.json` och projektets User
 Secrets till efter standardkonfigurationen. Därefter läses miljövariabler med
 prefixet `PRIVATEKONOMI_ASPIRE_`, som Aspire använder för vissa överstyrningar.
+För Production ska installer/deploy skapa en host-specifik
+`appsettings.Production.json` per process; dessa filer ignoreras av Git eftersom
+de kan innehålla anslutningssträngar och andra lokala sökvägar. Versionshanterade
+utgångspunkter finns i
+[`appsettings.Production.example.json` för API](../src/Privatekonomi.Api/appsettings.Production.example.json)
+och
+[`appsettings.Production.example.json` för Web](../src/Privatekonomi.Web/appsettings.Production.example.json).
+Deployment får inte använda `Mock` i Production och `SeedTestData` ska vara `false`.
 Vanliga miljövariabler använder `__` för nästlade nycklar; ange dem separat för
 varje process, till exempel i respektive tjänsts servicekonfiguration:
 
@@ -100,6 +108,7 @@ API:t kan startas med en uttrycklig data-profil via Aspire-parametern
 | `Mock` | InMemory | utveckling och isolerade manuella tester; seedning kräver Development |
 | `Sqlite` | Sqlite | lättviktslagring för lokal eller produktion |
 | `SqlServer` | SqlServer | lokal Development-testdatabas eller produktionsdatabas |
+| `JsonFile` | JsonFile | filbaserad beständig lagring; används inte för delad Web/API-inloggning utan separat migration |
 
 Profilerna väljer lagringsprovider vid API-processens uppstart. De är inte en
 live-hot-swap: byt profil i AppHost/startmiljön och starta om API:t (helst
@@ -109,6 +118,7 @@ Production. Testseeding nekas i Production oavsett profil.
 Aspire-parametrarna `api-sqlite-connection-string` och
 `api-sqlserver-connection-string` innehåller respektive connection string;
 SQL Server-anslutningen är sekret och krävs för `SqlServer`-profilen.
+`api-jsonfile-connection-string` styr katalogen för `JsonFile`-profilen.
 Parametern `web-api-base-url` styr vilken API-adress Web använder. Den kan
 vara en separat mock-API-adress eller den riktiga API-processens adress, men
 den byter inte data eller autentisering på en redan startad process.
