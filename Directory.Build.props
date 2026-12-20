@@ -2,7 +2,7 @@
 
   <PropertyGroup Label="General">
     <TargetFramework>net11.0</TargetFramework>
-    <AppVersion>0.1.0-beta</AppVersion>
+    <AppVersion>0.1.1-beta</AppVersion>
     <Version>$(AppVersion)</Version>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
