@@ -475,7 +475,7 @@ public sealed class DataMigrationService : IDataMigrationService
                 {
                     try
                     {
-                        await target.Database.ExecuteSqlInterpolatedAsync(
+                        await target.Database.ExecuteSqlAsync(
                             $"SET IDENTITY_INSERT {tableName} ON",
                             cancellationToken);
                         enabledIdentityTables.Add(tableName);
@@ -495,7 +495,7 @@ public sealed class DataMigrationService : IDataMigrationService
             {
                 foreach (var tableName in enabledIdentityTables)
                 {
-                    await target.Database.ExecuteSqlInterpolatedAsync(
+                    await target.Database.ExecuteSqlAsync(
                         $"SET IDENTITY_INSERT {tableName} OFF",
                         cancellationToken);
                 }
@@ -692,7 +692,7 @@ public sealed class DataMigrationService : IDataMigrationService
                         : $"[{schemaName.Replace("]", "]]")}].[{tableName.Replace("]", "]]")}]";
                     try
                     {
-                        await target.Database.ExecuteSqlInterpolatedAsync(
+                        await target.Database.ExecuteSqlAsync(
                             $"SET IDENTITY_INSERT {sqlTableName} ON",
                             cancellationToken);
                         enabledIdentityTables.Add(sqlTableName);
@@ -716,7 +716,7 @@ public sealed class DataMigrationService : IDataMigrationService
         {
             foreach (var tableName in enabledIdentityTables)
             {
-                await target.Database.ExecuteSqlInterpolatedAsync(
+                await target.Database.ExecuteSqlAsync(
                     $"SET IDENTITY_INSERT {tableName} OFF",
                     cancellationToken);
             }
