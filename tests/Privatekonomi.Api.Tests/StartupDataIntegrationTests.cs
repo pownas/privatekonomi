@@ -182,12 +182,16 @@ public class StartupDataIntegrationTests
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.UseEnvironment(environment);
+            var apiProfile = connection is null
+                ? (environment.Equals("Development", StringComparison.OrdinalIgnoreCase) ? "Mock" : "InMemory")
+                : "Sqlite";
+            builder.UseSetting("ApiData:Profile", apiProfile);
             builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(
                 new Dictionary<string, string?>
                 {
-                    ["ApiData:Profile"] = connection is null ? "Mock" : "Sqlite",
+                    ["ApiData:Profile"] = apiProfile,
                     ["ApiData:SqliteConnectionString"] = "Data Source=:memory:",
-                    ["Storage:SeedTestData"] = seed.ToString(),
+                    ["Storage:SeedTestData"] = (seed && environment.Equals("Development", StringComparison.OrdinalIgnoreCase)).ToString(),
                     ["DemoUser:Enabled"] = enabled.ToString(),
                     ["DemoUser:Email"] = Email,
                     ["DemoUser:Password"] = Password

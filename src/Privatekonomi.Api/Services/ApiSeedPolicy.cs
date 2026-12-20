@@ -11,6 +11,7 @@ public static class ApiSeedPolicy
     public const string ProfileKey = "ApiData:Profile";
     public const string SqliteConnectionKey = "ApiData:SqliteConnectionString";
     public const string SqlServerConnectionKey = "ApiData:SqlServerConnectionString";
+    public const string JsonFileConnectionKey = "ApiData:JsonFileConnectionString";
 
     /// <summary>Applies an API data profile before EF storage services are registered.</summary>
     public static void ApplyDataProfile(IConfiguration configuration, IHostEnvironment environment)
@@ -42,9 +43,18 @@ public static class ApiSeedPolicy
                     throw new InvalidOperationException("SQL Server API profile requires ApiData:SqlServerConnectionString.");
                 configuration["Storage:ConnectionString"] = sqlServerConnection;
                 break;
+            case "jsonfile":
+                configuration["Storage:Provider"] = "JsonFile";
+                var jsonFileConnection = configuration[JsonFileConnectionKey];
+                if (string.IsNullOrWhiteSpace(jsonFileConnection))
+                    jsonFileConnection = configuration["Storage:ConnectionString"];
+                if (string.IsNullOrWhiteSpace(jsonFileConnection))
+                    jsonFileConnection = "./data";
+                configuration["Storage:ConnectionString"] = jsonFileConnection;
+                break;
             default:
                 throw new InvalidOperationException(
-                    $"Unknown API data profile '{profile}'. Supported profiles: Mock, InMemory, Sqlite, SqlServer.");
+                    $"Unknown API data profile '{profile}'. Supported profiles: Mock, InMemory, Sqlite, SqlServer, JsonFile.");
         }
 
         ValidateDataProfile(profile, configuration, environment);
@@ -79,6 +89,11 @@ public static class ApiSeedPolicy
                  !string.Equals(provider, "SqlServer", StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidOperationException("SqlServer API profile requires SQL Server storage.");
+        }
+        else if (string.Equals(profile, "JsonFile", StringComparison.OrdinalIgnoreCase) &&
+                 !string.Equals(provider, "JsonFile", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException("JsonFile API profile requires JsonFile storage.");
         }
     }
 

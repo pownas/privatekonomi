@@ -39,6 +39,8 @@ var apiSqliteConnection = builder.AddParameter("api-sqlite-connection-string",
 var apiSqlServerConnection = builder.AddParameter("api-sqlserver-connection-string",
     apiSettings["ApiData:SqlServerConnectionString"] ?? "Server=localhost;Database=PrivatekonomiApi;Integrated Security=true;TrustServerCertificate=true",
     secret: true).AsOptional();
+var apiJsonFileConnection = builder.AddParameter("api-jsonfile-connection-string",
+    apiSettings["ApiData:JsonFileConnectionString"] ?? apiSettings["Storage:ConnectionString"] ?? "./data");
 var webApiBaseUrl = builder.AddParameter("web-api-base-url",
     webSettings["ApiSettings:BaseUrl"] ?? "http://localhost:5277");
 var bankSyncEnabled = builder.AddParameter("web-bank-sync-enabled", webSettings["BankSync:Enabled"] ?? "false");
@@ -54,7 +56,8 @@ var apiBuilder = builder.AddDotnetProject("api", "../Privatekonomi.Api/Privateko
     .WithEnvironment("PRIVATEKONOMI_LAN_ACCESS", isLanAccessEnabled ? "true" : "false")
     .WithEnvironment("PRIVATEKONOMI_ASPIRE_ApiData__Profile", apiDataProfile)
     .WithEnvironment("PRIVATEKONOMI_ASPIRE_ApiData__SqliteConnectionString", apiSqliteConnection)
-    .WithEnvironment("PRIVATEKONOMI_ASPIRE_ApiData__SqlServerConnectionString", apiSqlServerConnection);
+    .WithEnvironment("PRIVATEKONOMI_ASPIRE_ApiData__SqlServerConnectionString", apiSqlServerConnection)
+    .WithEnvironment("PRIVATEKONOMI_ASPIRE_ApiData__JsonFileConnectionString", apiJsonFileConnection);
 
 if (exposeServiceEndpoints)
 {

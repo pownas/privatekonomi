@@ -12,6 +12,7 @@ public class ApiDataProfileTests
     [DataRow("InMemory", "Production", "InMemory", false)]
     [DataRow("Sqlite", "Development", "Sqlite", false)]
     [DataRow("SqlServer", "Development", "SqlServer", false)]
+    [DataRow("JsonFile", "Development", "JsonFile", false)]
     [DataRow("Sqlite", "Production", "Sqlite", false)]
     public void ApplyDataProfileSetsMatchingStorage(
         string profile, string environmentName, string expectedProvider, bool seedTestData)
@@ -21,6 +22,7 @@ public class ApiDataProfileTests
             ["ApiData:Profile"] = profile,
             ["ApiData:SqliteConnectionString"] = "Data Source=privatekonomi-api.db",
             ["ApiData:SqlServerConnectionString"] = "Server=localhost;Database=PrivatekonomiApi;Integrated Security=true",
+            ["ApiData:JsonFileConnectionString"] = "./data",
             ["Storage:SeedTestData"] = seedTestData.ToString()
         };
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
@@ -35,6 +37,8 @@ public class ApiDataProfileTests
             Assert.AreEqual(string.Empty, configuration["Storage:ConnectionString"]);
         if (profile == "SqlServer")
             Assert.AreEqual("Server=localhost;Database=PrivatekonomiApi;Integrated Security=true", configuration["Storage:ConnectionString"]);
+        if (profile == "JsonFile")
+            Assert.AreEqual("./data", configuration["Storage:ConnectionString"]);
     }
 
     [TestMethod]
