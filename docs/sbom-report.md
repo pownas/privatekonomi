@@ -1,57 +1,17 @@
 ﻿# 🛡️ Security & SBOM Scan Report
-*Genererad den: 2026-12-14 05:30:04*
+*Genererad den: 2026-12-21 05:25:06*
 *Genererad av [SbomScanner.csproj](../tests/SbomScanner/SbomScanner.csproj)*
 
-Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
+Sårbarhetsdata: NuGet, hämtad 2026-12-21 05:25:04Z.
 
 ## 📊 Översikt
 <table width="100%">
   <tr>
-    <td align="center" width="25%" style="background-color:#f6f8fa; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #d0d7de;"><b>Totalt skannade</b><br><font size="5" color="#1f2328">214</font></td>
-    <td align="center" width="25%" style="background-color:#ffebe9; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #ffc1c0;"><b>⚠️ Aktiva sårbarheter</b><br><font size="5" color="#cf222e"><b>2</b></font></td>
-    <td align="center" width="25%" style="background-color:#fff8c5; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #eee0b0;"><b>🔄 Olika paketversioner</b><br><font size="5" color="#9a6700"><b>3</b></font></td>
-    <td align="center" width="25%" style="background-color:#ddf4ff; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #b6e3ff;"><b>📦 Outdaterade paket</b><br><font size="5" color="#0969da"><b>172</b></font></td>
+    <td align="center" width="25%" style="background-color:#f6f8fa; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #d0d7de;"><b>Totalt skannade</b><br><font size="5" color="#1f2328">220</font></td>
+    <td align="center" width="25%" style="background-color:#ffebe9; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #ffc1c0;"><b>⚠️ Aktiva sårbarheter</b><br><font size="5" color="#cf222e"><b>0</b></font></td>
+    <td align="center" width="25%" style="background-color:#fff8c5; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #eee0b0;"><b>🔄 Olika paketversioner</b><br><font size="5" color="#9a6700"><b>13</b></font></td>
+    <td align="center" width="25%" style="background-color:#ddf4ff; color:#1f2328; padding:15px; border-radius:6px; border:1px solid #b6e3ff;"><b>📦 Outdaterade paket</b><br><font size="5" color="#0969da"><b>96</b></font></td>
   </tr>
-</table>
-
-## 🚨 Aktiva sårbarheter funna
-<table width="100%">
-  <thead>
-    <tr>
-      <th align="left">Paketnamn</th>
-      <th align="left">Installerad</th>
-      <th align="left">Senaste</th>
-      <th align="left">Allvarlighetsgrad & Detaljer</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><b>Microsoft.AspNetCore.Identity.EntityFrameworkCore</b></td>
-      <td><code style="color:#cf222e; background-color:#ffebe9; padding:2px 4px; border-radius:4px; border:none;">10.0.12</code></td>
-      <td><code style="color:#1f883d; background-color:#dafbe1; padding:2px 4px; border-radius:4px; border:none;">11.0.1</code></td>
-      <td>
-        <div style="margin-bottom:6px;">
-          <span style="background-color:#9a6700; color:white; padding:2px 6px; border-radius:10px; font-size:11px; font-weight:bold;">Medel</span>
-          <span style="font-size:12px;"> Berör intervall: <code>[10.0.0, 10.0.16)</code></span> - <a href="https://github.com/advisories/GHSA-47j5-f64q-w7xc" target="_blank">Visa Advisory</a>
-        </div>
-      </td>
-    </tr>
-    <tr>
-      <td><b>Microsoft.Extensions.Identity.Core</b></td>
-      <td><code style="color:#cf222e; background-color:#ffebe9; padding:2px 4px; border-radius:4px; border:none;">10.0.12</code></td>
-      <td><code style="color:#1f883d; background-color:#dafbe1; padding:2px 4px; border-radius:4px; border:none;">11.0.1</code></td>
-      <td>
-        <div style="margin-bottom:6px;">
-          <span style="background-color:#9a6700; color:white; padding:2px 6px; border-radius:10px; font-size:11px; font-weight:bold;">Medel</span>
-          <span style="font-size:12px;"> Berör intervall: <code>[10.0.0, 10.0.16)</code></span> - <a href="https://github.com/advisories/GHSA-47j5-f64q-w7xc" target="_blank">Visa Advisory</a>
-        </div>
-        <div style="margin-bottom:6px;">
-          <span style="background-color:#bc4c00; color:white; padding:2px 6px; border-radius:10px; font-size:11px; font-weight:bold;">Hög</span>
-          <span style="font-size:12px;"> Berör intervall: <code>[10.0.0, 10.0.15]</code></span> - <a href="https://github.com/advisories/GHSA-fq9x-gv3c-8fxr" target="_blank">Visa Advisory</a>
-        </div>
-      </td>
-    </tr>
-  </tbody>
 </table>
 
 ## 🔄 Olika paketversioner i lösningen
@@ -65,16 +25,56 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
   </thead>
   <tbody>
     <tr>
-      <td><b>Microsoft.Extensions.DependencyModel</b></td>
-      <td><code>10.0.12</code> &nbsp;|&nbsp; <code>11.0.0</code></td>
+      <td><b>Microsoft.Extensions.Configuration.CommandLine</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
     </tr>
     <tr>
-      <td><b>Polly.Core</b></td>
-      <td><code>8.4.2</code> &nbsp;|&nbsp; <code>8.7.0</code></td>
+      <td><b>Microsoft.Extensions.Configuration.EnvironmentVariables</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.Extensions.Configuration.UserSecrets</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.Extensions.DependencyModel</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.Extensions.Hosting</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.Extensions.Logging.Configuration</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.Extensions.Logging.Console</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.Extensions.Logging.Debug</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.Extensions.Logging.EventLog</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.Extensions.Logging.EventSource</b></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code></td>
+    </tr>
+    <tr>
+      <td><b>Microsoft.NET.StringTools</b></td>
+      <td><code>18.4.0</code> &nbsp;|&nbsp; <code>18.9.6</code></td>
+    </tr>
+    <tr>
+      <td><b>Newtonsoft.Json</b></td>
+      <td><code>13.0.3</code> &nbsp;|&nbsp; <code>13.0.4</code></td>
     </tr>
     <tr>
       <td><b>System.Diagnostics.EventLog</b></td>
-      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>9.0.11</code></td>
+      <td><code>11.0.0</code> &nbsp;|&nbsp; <code>11.0.1</code> &nbsp;|&nbsp; <code>9.0.21</code></td>
     </tr>
   </tbody>
 </table>
@@ -92,25 +92,25 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
   </thead>
   <tbody>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Aspire.Hosting</b></td>
-      <td><code>17.0.0</code></td>
-      <td><code>17.0.1</code></td>
+      <td><code>17.0.2</code></td>
+      <td><code>17.0.2</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Aspire.Hosting.AppHost</b></td>
-      <td><code>17.0.0</code></td>
-      <td><code>17.0.1</code></td>
-      <td><font size="2">Ja (17.0.0)</font></td>
+      <td><code>17.0.2</code></td>
+      <td><code>17.0.2</code></td>
+      <td><font size="2">Ja (17.0.2)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Aspire.Hosting.Dotnet</b></td>
-      <td><code>17.0.0</code></td>
-      <td><code>17.0.1</code></td>
-      <td><font size="2">Ja (17.0.0)</font></td>
+      <td><code>17.0.2</code></td>
+      <td><code>17.0.2</code></td>
+      <td><font size="2">Ja (17.0.2)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
@@ -118,20 +118,6 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><code>9.0.0</code></td>
       <td><code>9.0.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>Azure.Core</b></td>
-      <td><code>1.50.0</code></td>
-      <td><code>1.65.0</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>Azure.Identity</b></td>
-      <td><code>1.17.1</code></td>
-      <td><code>1.21.0</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
@@ -151,7 +137,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Google.Protobuf</b></td>
       <td><code>3.36.1</code></td>
-      <td><code>3.37.0</code></td>
+      <td><code>3.37.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -218,9 +204,9 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Humanizer.Core</b></td>
-      <td><code>2.14.1</code></td>
+      <td><code>3.0.10</code></td>
       <td><code>3.0.10</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
@@ -232,32 +218,18 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>MailKit</b></td>
-      <td><code>5.0.0</code></td>
-      <td><code>5.1.0</code></td>
-      <td><font size="2">Ja (5.0.0)</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>MessagePack</b></td>
-      <td><code>3.1.12</code></td>
-      <td><code>4.1.1</code></td>
-      <td><font size="2">Ja (3.1.12)</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>MessagePack.Annotations</b></td>
-      <td><code>3.1.12</code></td>
-      <td><code>4.1.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
+      <td><code>5.1.1</code></td>
+      <td><code>5.1.1</code></td>
+      <td><font size="2">Ja (5.1.1)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
-      <td><b>MessagePackAnalyzer</b></td>
-      <td><code>3.1.12</code></td>
-      <td><code>3.1.12</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
+      <td><b>MessagePack</b></td>
+      <td><code>4.1.1</code></td>
+      <td><code>4.1.1</code></td>
+      <td><font size="2">Ja (4.1.1)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
@@ -309,32 +281,39 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Okänd källa</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.AspNetCore.Cryptography.Internal</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.AspNetCore.Identity.EntityFrameworkCore, Microsoft.AspNetCore.DataProtection</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.AspNetCore.Cryptography.KeyDerivation</b></td>
-      <td><code>10.0.12</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.AspNetCore.Identity.EntityFrameworkCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.AspNetCore.DataProtection</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.AspNetCore.DataProtection.Abstractions</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.AspNetCore.DataProtection</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><b>Microsoft.AspNetCore.Identity.EntityFrameworkCore</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
@@ -344,30 +323,30 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Okänd källa</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.AspNetCore.Mvc.Testing</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.AspNetCore.OpenApi</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.AspNetCore.TestHost</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.AspNetCore.WebUtilities</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Okänd källa</font></td>
     </tr>
@@ -376,55 +355,62 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><b>Microsoft.Bcl.AsyncInterfaces</b></td>
       <td><code>9.0.4</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer, Microsoft.ML</font></td>
+      <td><font size="2">Nej<br>Microsoft.ML</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><b>Microsoft.Bcl.Cryptography</b></td>
+      <td><code>9.0.21</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.Build.Framework</b></td>
-      <td><code>18.0.2</code></td>
+      <td><code>18.9.6</code></td>
       <td><code>18.13.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.CodeAnalysis.Analyzers</b></td>
-      <td><code>3.11.0</code></td>
-      <td><code>5.12.0</code></td>
+      <td><code>5.9.0-1.26328.17</code></td>
+      <td><code>5.13.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.CodeAnalysis.Common</b></td>
-      <td><code>5.0.0</code></td>
-      <td><code>5.12.0</code></td>
+      <td><code>5.9.0</code></td>
+      <td><code>5.13.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.CodeAnalysis.CSharp</b></td>
-      <td><code>5.0.0</code></td>
-      <td><code>5.12.0</code></td>
+      <td><code>5.9.0</code></td>
+      <td><code>5.13.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.CodeAnalysis.CSharp.Workspaces</b></td>
-      <td><code>5.0.0</code></td>
-      <td><code>5.12.0</code></td>
+      <td><code>5.9.0</code></td>
+      <td><code>5.13.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.CodeAnalysis.Workspaces.Common</b></td>
-      <td><code>5.0.0</code></td>
-      <td><code>5.12.0</code></td>
+      <td><code>5.9.0</code></td>
+      <td><code>5.13.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.CodeAnalysis.Workspaces.MSBuild</b></td>
-      <td><code>5.0.0</code></td>
-      <td><code>5.12.0</code></td>
+      <td><code>5.9.0</code></td>
+      <td><code>5.13.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
@@ -437,21 +423,35 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.Data.SqlClient</b></td>
-      <td><code>6.1.6</code></td>
+      <td><code>7.1.2</code></td>
+      <td><code>8.0.0</code></td>
+      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><b>Microsoft.Data.SqlClient.Extensions.Abstractions</b></td>
+      <td><code>7.1.2</code></td>
+      <td><code>8.0.0</code></td>
+      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><b>Microsoft.Data.SqlClient.Internal.Logging</b></td>
+      <td><code>7.1.2</code></td>
       <td><code>8.0.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.Data.SqlClient.SNI.runtime</b></td>
-      <td><code>6.0.2</code></td>
+      <td><code>7.1.2</code></td>
       <td><code>8.0.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Data.Sqlite.Core</b></td>
-      <td><code>10.0.12</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Sqlite</font></td>
     </tr>
@@ -463,67 +463,67 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>MSTest</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore</b></td>
-      <td><code>10.0.12</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.InMemory, Microsoft.EntityFrameworkCore.Relational, Npgsql.EntityFrameworkCore.PostgreSQL</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore.Abstractions</b></td>
-      <td><code>10.0.12</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.InMemory, Microsoft.EntityFrameworkCore.Relational, Npgsql.EntityFrameworkCore.PostgreSQL</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore.Analyzers</b></td>
-      <td><code>10.0.12</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.InMemory, Microsoft.EntityFrameworkCore.Relational, Npgsql.EntityFrameworkCore.PostgreSQL</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore.Design</b></td>
-      <td><code>10.0.12</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (10.0.12)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore.InMemory</b></td>
-      <td><code>10.0.12</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (10.0.12)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore.Relational</b></td>
-      <td><code>10.0.12</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (10.0.12)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore.Sqlite</b></td>
-      <td><code>10.0.12</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (10.0.12)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore.Sqlite.Core</b></td>
-      <td><code>10.0.12</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Sqlite</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.EntityFrameworkCore.SqlServer</b></td>
-      <td><code>10.0.12</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (10.0.12)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
@@ -533,9 +533,9 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.AmbientMetadata.Application</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
@@ -547,114 +547,135 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Swashbuckle.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Caching.Memory</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Compliance.Abstractions</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Compliance.Redaction</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Configuration</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Configuration.Binder</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Configuration.CommandLine</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Configuration.CommandLine</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Configuration.EnvironmentVariables</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Configuration.EnvironmentVariables</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Configuration.FileExtensions</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Configuration.Json</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Configuration.UserSecrets</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Configuration.UserSecrets</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.DependencyInjection</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.EntityFrameworkCore.Design, Microsoft.EntityFrameworkCore.InMemory, Microsoft.EntityFrameworkCore.Relational, Npgsql.EntityFrameworkCore.PostgreSQL, Microsoft.EntityFrameworkCore.Sqlite, Microsoft.EntityFrameworkCore.SqlServer, Microsoft.Extensions.Http, Microsoft.AspNetCore.Identity.EntityFrameworkCore, Microsoft.AspNetCore.Mvc.Testing</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.DependencyInjection.AutoActivation</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.DependencyModel</b></td>
-      <td><code>10.0.12</code></td>
+      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design, Microsoft.EntityFrameworkCore.Sqlite</font></td>
+      <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.DependencyModel</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Serilog.AspNetCore, Microsoft.AspNetCore.Mvc.Testing, MSTest</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design, Microsoft.EntityFrameworkCore.Sqlite, Microsoft.AspNetCore.Mvc.Testing, MSTest</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Diagnostics</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.Extensions.Http, Microsoft.AspNetCore.Identity.EntityFrameworkCore, Microsoft.AspNetCore.Mvc.Testing</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Diagnostics.ExceptionSummarization</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
@@ -673,58 +694,72 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Features</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Okänd källa</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.FileProviders.Physical</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.FileSystemGlobbing</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Hosting</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Hosting</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Http</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Http.Diagnostics</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Http.Resilience</b></td>
-      <td><code>11.0.1</code></td>
       <td><code>11.1.0</code></td>
-      <td><font size="2">Ja (11.0.1)</font></td>
+      <td><code>11.1.0</code></td>
+      <td><font size="2">Ja (11.1.0)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><b>Microsoft.Extensions.Identity.Core</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Identity.EntityFrameworkCore</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Identity.Stores</b></td>
-      <td><code>10.0.12</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.AspNetCore.Identity.EntityFrameworkCore</font></td>
     </tr>
@@ -743,93 +778,128 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Okänd källa</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Logging</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.EntityFrameworkCore.Design, Microsoft.EntityFrameworkCore.InMemory, Microsoft.EntityFrameworkCore.Relational, Npgsql.EntityFrameworkCore.PostgreSQL, Microsoft.EntityFrameworkCore.Sqlite, Microsoft.EntityFrameworkCore.SqlServer, Microsoft.Extensions.Http, Microsoft.AspNetCore.Identity.EntityFrameworkCore, Microsoft.AspNetCore.Mvc.Testing</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Logging.Configuration</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Logging.Configuration</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Logging.Console</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Logging.Console</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Logging.Debug</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Logging.Debug</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Logging.EventLog</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Logging.EventLog</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.Extensions.Logging.EventSource</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.Extensions.Logging.EventSource</b></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.ObjectPool</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Okänd källa</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Options.ConfigurationExtensions</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Resilience</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.ServiceDiscovery</b></td>
-      <td><code>11.0.1</code></td>
       <td><code>11.1.0</code></td>
-      <td><font size="2">Ja (11.0.1)</font></td>
+      <td><code>11.1.0</code></td>
+      <td><font size="2">Ja (11.1.0)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.ServiceDiscovery.Abstractions</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.ServiceDiscovery</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Telemetry</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Extensions.Telemetry.Abstractions</b></td>
-      <td><code>11.0.1</code></td>
+      <td><code>11.1.0</code></td>
       <td><code>11.1.0</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
@@ -842,71 +912,43 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>Microsoft.Identity.Client</b></td>
-      <td><code>4.84.2</code></td>
-      <td><code>4.93.0</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>Microsoft.Identity.Client.Broker</b></td>
-      <td><code>4.84.2</code></td>
-      <td><code>4.93.0</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>Microsoft.Identity.Client.Extensions.Msal</b></td>
-      <td><code>4.78.0</code></td>
-      <td><code>4.93.0</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>Microsoft.Identity.Client.NativeInterop</b></td>
-      <td><code>0.20.6</code></td>
-      <td><code>0.20.8</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Abstractions</b></td>
-      <td><code>8.14.0</code></td>
+      <td><code>8.16.0</code></td>
       <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.JsonWebTokens</b></td>
-      <td><code>7.7.1</code></td>
+      <td><code>8.16.0</code></td>
       <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Logging</b></td>
-      <td><code>7.7.1</code></td>
+      <td><code>8.16.0</code></td>
       <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Protocols</b></td>
-      <td><code>7.7.1</code></td>
+      <td><code>8.16.0</code></td>
       <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Protocols.OpenIdConnect</b></td>
-      <td><code>7.7.1</code></td>
+      <td><code>8.16.0</code></td>
       <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Microsoft.IdentityModel.Tokens</b></td>
-      <td><code>7.7.1</code></td>
+      <td><code>8.16.0</code></td>
       <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
@@ -939,18 +981,25 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Microsoft.ML</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Microsoft.Net.Http.Headers</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Okänd källa</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Microsoft.NET.StringTools</b></td>
       <td><code>18.4.0</code></td>
       <td><code>18.13.1</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Microsoft.NET.StringTools</b></td>
+      <td><code>18.9.6</code></td>
+      <td><code>18.13.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
@@ -1058,24 +1107,24 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>MimeKit.Core</b></td>
-      <td><code>5.0.0</code></td>
-      <td><code>5.1.0</code></td>
+      <td><code>5.1.1</code></td>
+      <td><code>5.1.1</code></td>
       <td><font size="2">Nej<br>MailKit</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>ModelContextProtocol</b></td>
       <td><code>1.4.1</code></td>
-      <td><code>2.4.1</code></td>
+      <td><code>2.5.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>ModelContextProtocol.Core</b></td>
       <td><code>1.4.1</code></td>
-      <td><code>2.4.1</code></td>
+      <td><code>2.5.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -1128,11 +1177,11 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Ja (4.5.3)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>MudBlazor</b></td>
-      <td><code>9.14.0</code></td>
-      <td><code>9.15.0</code></td>
-      <td><font size="2">Ja (9.14.0)</font></td>
+      <td><code>9.16.0</code></td>
+      <td><code>9.16.0</code></td>
+      <td><font size="2">Ja (9.16.0)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
@@ -1156,114 +1205,114 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>Newtonsoft.Json</b></td>
+      <td><code>13.0.3</code></td>
+      <td><code>13.0.4</code></td>
+      <td><font size="2">Nej<br>Microsoft.ML</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>Newtonsoft.Json</b></td>
       <td><code>13.0.4</code></td>
       <td><code>13.0.4</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.EntityFrameworkCore.Design, Microsoft.ML</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Npgsql</b></td>
-      <td><code>10.0.3</code></td>
+      <td><code>11.0.0</code></td>
       <td><code>11.0.0</code></td>
       <td><font size="2">Nej<br>Npgsql.EntityFrameworkCore.PostgreSQL</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Npgsql.EntityFrameworkCore.PostgreSQL</b></td>
-      <td><code>10.0.3</code></td>
       <td><code>11.0.0</code></td>
-      <td><font size="2">Ja (10.0.3)</font></td>
+      <td><code>11.0.0</code></td>
+      <td><font size="2">Ja (11.0.0)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>NuGet.Versioning</b></td>
-      <td><code>8.0.0</code></td>
       <td><code>8.0.1</code></td>
-      <td><font size="2">Ja (8.0.0)</font></td>
+      <td><code>8.0.1</code></td>
+      <td><font size="2">Ja (8.0.1)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>OpenTelemetry</b></td>
-      <td><code>1.21.0</code></td>
-      <td><code>1.21.0</code></td>
+      <td><code>1.22.0</code></td>
+      <td><code>1.22.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, OpenTelemetry.Exporter.OpenTelemetryProtocol, OpenTelemetry.Extensions.Hosting</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>OpenTelemetry.Api</b></td>
-      <td><code>1.21.0</code></td>
-      <td><code>1.21.0</code></td>
+      <td><code>1.22.0</code></td>
+      <td><code>1.22.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, OpenTelemetry.Exporter.OpenTelemetryProtocol, OpenTelemetry.Extensions.Hosting, OpenTelemetry.Instrumentation.AspNetCore, OpenTelemetry.Instrumentation.Http, OpenTelemetry.Instrumentation.Runtime</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>OpenTelemetry.Api.ProviderBuilderExtensions</b></td>
-      <td><code>1.21.0</code></td>
-      <td><code>1.21.0</code></td>
+      <td><code>1.22.0</code></td>
+      <td><code>1.22.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost, OpenTelemetry.Exporter.OpenTelemetryProtocol, OpenTelemetry.Extensions.Hosting, OpenTelemetry.Instrumentation.AspNetCore, OpenTelemetry.Instrumentation.Http</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>OpenTelemetry.Exporter.OpenTelemetryProtocol</b></td>
-      <td><code>1.21.0</code></td>
-      <td><code>1.21.0</code></td>
-      <td><font size="2">Ja (1.21.0)</font></td>
+      <td><code>1.22.0</code></td>
+      <td><code>1.22.0</code></td>
+      <td><font size="2">Ja (1.22.0)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>OpenTelemetry.Extensions.Hosting</b></td>
-      <td><code>1.21.0</code></td>
-      <td><code>1.21.0</code></td>
-      <td><font size="2">Ja (1.21.0)</font></td>
+      <td><code>1.22.0</code></td>
+      <td><code>1.22.0</code></td>
+      <td><font size="2">Ja (1.22.0)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>OpenTelemetry.Instrumentation.AspNetCore</b></td>
-      <td><code>1.21.0</code></td>
-      <td><code>1.21.0</code></td>
-      <td><font size="2">Ja (1.21.0)</font></td>
+      <td><code>1.22.0</code></td>
+      <td><code>1.22.0</code></td>
+      <td><font size="2">Ja (1.22.0)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>OpenTelemetry.Instrumentation.Http</b></td>
-      <td><code>1.21.0</code></td>
-      <td><code>1.21.0</code></td>
-      <td><font size="2">Ja (1.21.0)</font></td>
+      <td><code>1.22.0</code></td>
+      <td><code>1.22.0</code></td>
+      <td><font size="2">Ja (1.22.0)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>OpenTelemetry.Instrumentation.Runtime</b></td>
-      <td><code>1.21.0</code></td>
-      <td><code>1.21.0</code></td>
-      <td><font size="2">Ja (1.21.0)</font></td>
+      <td><code>1.22.0</code></td>
+      <td><code>1.22.0</code></td>
+      <td><font size="2">Ja (1.22.0)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
-      <td><b>Polly.Core</b></td>
-      <td><code>8.4.2</code></td>
-      <td><code>8.9.1</code></td>
-      <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Polly.Core</b></td>
       <td><code>8.7.0</code></td>
       <td><code>8.9.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Polly.Extensions</b></td>
-      <td><code>8.4.2</code></td>
+      <td><code>8.7.0</code></td>
       <td><code>8.9.1</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>Polly.RateLimiting</b></td>
-      <td><code>8.4.2</code></td>
+      <td><code>8.7.0</code></td>
       <td><code>8.9.1</code></td>
       <td><font size="2">Nej<br>Microsoft.Extensions.Http.Resilience</font></td>
     </tr>
@@ -1285,7 +1334,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>QRCoder</b></td>
       <td><code>1.8.0</code></td>
-      <td><code>1.9.0</code></td>
+      <td><code>1.10.0</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
@@ -1296,93 +1345,107 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><b>SerializerFoundation</b></td>
+      <td><code>1.4.2</code></td>
+      <td><code>1.4.2</code></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog</b></td>
-      <td><code>4.4.0</code></td>
+      <td><code>4.4.2</code></td>
       <td><code>4.4.2</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore, Serilog.Sinks.File</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog.AspNetCore</b></td>
-      <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Ja (11.0.0)</font></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Ja (11.0.1)</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog.Extensions.Hosting</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog.Extensions.Logging</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog.Formatting.Compact</b></td>
-      <td><code>3.0.0</code></td>
+      <td><code>3.1.0</code></td>
       <td><code>3.1.0</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog.Settings.Configuration</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog.Sinks.Console</b></td>
-      <td><code>6.1.1</code></td>
+      <td><code>6.1.2</code></td>
       <td><code>6.1.2</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog.Sinks.Debug</b></td>
-      <td><code>3.0.0</code></td>
+      <td><code>3.0.1</code></td>
       <td><code>3.0.1</code></td>
       <td><font size="2">Nej<br>Serilog.AspNetCore</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>Serilog.Sinks.File</b></td>
-      <td><code>7.0.0</code></td>
       <td><code>8.0.0</code></td>
-      <td><font size="2">Ja (7.0.0)</font></td>
+      <td><code>8.0.0</code></td>
+      <td><font size="2">Ja (8.0.0)</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>SQLitePCLRaw.bundle_e_sqlite3</b></td>
-      <td><code>2.1.12</code></td>
-      <td><code>3.0.5</code></td>
+      <td><b>SQLite</b></td>
+      <td><code>3.53.4</code></td>
+      <td><code>3.55.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Sqlite</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>SQLitePCLRaw.core</b></td>
-      <td><code>2.1.12</code></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><b>SQLitePCLRaw.bundle_e_sqlite3</b></td>
+      <td><code>3.0.5</code></td>
       <td><code>3.0.5</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Sqlite</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
-      <td><b>SQLitePCLRaw.lib.e_sqlite3</b></td>
-      <td><code>3.53.3</code></td>
-      <td><code>3.53.3</code></td>
-      <td><font size="2">Ja (3.53.3)</font></td>
+      <td><b>SQLitePCLRaw.config.e_sqlite3</b></td>
+      <td><code>3.0.5</code></td>
+      <td><code>3.0.5</code></td>
+      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Sqlite</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
+      <td><b>SQLitePCLRaw.core</b></td>
+      <td><code>3.0.5</code></td>
+      <td><code>3.0.5</code></td>
+      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Sqlite</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>SQLitePCLRaw.provider.e_sqlite3</b></td>
-      <td><code>2.1.12</code></td>
+      <td><code>3.0.5</code></td>
       <td><code>3.0.5</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Sqlite</font></td>
     </tr>
@@ -1423,13 +1486,6 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>System.ClientModel</b></td>
-      <td><code>1.8.0</code></td>
-      <td><code>1.17.0</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.CodeDom</b></td>
       <td><code>9.0.4</code></td>
       <td><code>11.0.1</code></td>
@@ -1438,49 +1494,49 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Composition</b></td>
-      <td><code>9.0.0</code></td>
+      <td><code>10.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Composition.AttributedModel</b></td>
-      <td><code>9.0.0</code></td>
+      <td><code>10.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Composition.Convention</b></td>
-      <td><code>9.0.0</code></td>
+      <td><code>10.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Composition.Hosting</b></td>
-      <td><code>9.0.0</code></td>
+      <td><code>10.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Composition.Runtime</b></td>
-      <td><code>9.0.0</code></td>
+      <td><code>10.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Composition.TypedParts</b></td>
-      <td><code>9.0.0</code></td>
+      <td><code>10.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.Design</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Configuration.ConfigurationManager</b></td>
-      <td><code>9.0.11</code></td>
+      <td><code>9.0.21</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
@@ -1489,12 +1545,19 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><b>System.Diagnostics.EventLog</b></td>
       <td><code>11.0.0</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Aspire.Hosting.AppHost, Microsoft.AspNetCore.Mvc.Testing</font></td>
+      <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
       <td><b>System.Diagnostics.EventLog</b></td>
-      <td><code>9.0.11</code></td>
+      <td><code>11.0.1</code></td>
+      <td><code>11.0.1</code></td>
+      <td><font size="2">Nej<br>Microsoft.AspNetCore.Mvc.Testing</font></td>
+    </tr>
+    <tr>
+      <td><span style="background-color:#fff8c5; color:#744210; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">⚠️ Olika versioner</span></td>
+      <td><b>System.Diagnostics.EventLog</b></td>
+      <td><code>9.0.21</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer, Moq</font></td>
     </tr>
@@ -1508,7 +1571,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.IdentityModel.Tokens.Jwt</b></td>
-      <td><code>7.7.1</code></td>
+      <td><code>8.16.0</code></td>
       <td><code>8.25.0</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
@@ -1521,45 +1584,38 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
-      <td><b>System.Memory.Data</b></td>
-      <td><code>8.0.1</code></td>
-      <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
-    </tr>
-    <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Numerics.Tensors</b></td>
       <td><code>9.0.4</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.ML</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>System.Security.Cryptography.Pkcs</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer, Microsoft.AspNetCore.DataProtection</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Security.Cryptography.ProtectedData</b></td>
-      <td><code>9.0.11</code></td>
+      <td><code>9.0.21</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
-      <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
+      <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
       <td><b>System.Security.Cryptography.Xml</b></td>
-      <td><code>11.0.0</code></td>
+      <td><code>11.0.1</code></td>
       <td><code>11.0.1</code></td>
       <td><font size="2">Nej<br>Microsoft.AspNetCore.DataProtection</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>System.Threading.RateLimiting</b></td>
-      <td><code>8.0.0</code></td>
+      <td><code>9.0.21</code></td>
       <td><code>11.0.1</code></td>
-      <td><font size="2">Nej<br>Okänd källa</font></td>
+      <td><font size="2">Nej<br>Microsoft.EntityFrameworkCore.SqlServer</font></td>
     </tr>
     <tr>
       <td><span style="background-color:#dafbe1; color:#1f883d; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">✓ OK</span></td>
@@ -1572,7 +1628,7 @@ Sårbarhetsdata: NuGet, hämtad 2026-12-14 05:30:03Z.
       <td><span style="background-color:#ddf4ff; color:#0969da; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; display:inline-block;">🔄 Uppdatering</span></td>
       <td><b>YamlDotNet</b></td>
       <td><code>18.1.0</code></td>
-      <td><code>18.1.1</code></td>
+      <td><code>18.1.2</code></td>
       <td><font size="2">Nej<br>Aspire.Hosting.AppHost</font></td>
     </tr>
   </tbody>
