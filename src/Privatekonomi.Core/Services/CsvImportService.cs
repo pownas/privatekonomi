@@ -147,66 +147,6 @@ public class CsvImportService : ICsvImportService
         return result;
     }
 
-    public async Task<CsvImportResult> ImportCsvAsync(Stream csvStream, string bankName, bool skipDuplicates = true)
-    {
-        var result = await PreviewCsvAsync(csvStream, bankName);
-        
-        if (!result.Success || result.Transactions.Count == 0)
-        {
-            return result;
-        }
-
-        try
-        {
-            // Determine file type based on bank/parser
-            var fileType = bankName.Contains("OFX", StringComparison.OrdinalIgnoreCase) ? "OFX" : "CSV";
-            var importSource = $"{bankName} {fileType} (manuell)";
-
-            // Group transactions by account (clearing + account number) so each gets the correct BankSource
-            var transactionsByAccount = result.Transactions
-                .GroupBy(t => (ClearingNumber: t.ClearingNumber, AccountNumber: t.AccountNumber))
-                .ToList();
-
-            foreach (var accountGroup in transactionsByAccount)
-            {
-                var bankSource = await FindOrCreateBankSourceAsync(
-                    bankName,
-                    accountGroup.Key.ClearingNumber,
-                    accountGroup.Key.AccountNumber,
-                    userId: null);
-
-                foreach (var transaction in accountGroup)
-                {
-                    transaction.BankSourceId = bankSource?.BankSourceId;
-                    transaction.HouseholdId = bankSource?.HouseholdId ?? transaction.HouseholdId;
-                    transaction.Imported = true;
-                    transaction.ImportSource = importSource;
-                    transaction.CreatedAt = DateTime.UtcNow;
-                    transaction.ValidFrom = DateTime.UtcNow;
-                    _context.Transactions.Add(transaction);
-                }
-            }
-
-            await MarkMatchingInternalTransfersAsync(result.Transactions, userId: null);
-            result.Summary = CalculateSummary(
-                result.Transactions.Where(t => !t.IsExcludedFromTotalsTransaction).ToList());
-            await _context.SaveChangesAsync();
-            result.Success = true;
-        }
-        catch (Exception ex)
-        {
-            result.Success = false;
-            result.Errors.Add(new CsvImportError
-            {
-                RowNumber = 0,
-                ErrorType = "DatabaseError",
-                ErrorMessage = $"Fel vid sparande till databas: {ex.Message}"
-            });
-        }
-
-        return result;
-    }
-    
     /// <summary>
     /// Import transactions and create an ImportJob record for tracking.
     /// </summary>
@@ -218,6 +158,9 @@ public class CsvImportService : ICsvImportService
         string? userId = null,
         bool skipDuplicates = true)
     {
+        if (string.IsNullOrWhiteSpace(userId))
+            throw new UnauthorizedAccessException("Du måste vara inloggad för att importera transaktioner.");
+
         // Create import job
         var importJob = new ImportJob
         {

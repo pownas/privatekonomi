@@ -1,10 +1,30 @@
 @using System.Diagnostics
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.AspNetCore.Components.Routing
 @implements IDisposable
 @inject INavigationPerformanceService NavigationPerformanceService
 @inject NavigationManager NavigationManager
 
-<RouteView RouteData="RouteData" DefaultLayout="DefaultLayout" />
+@if (RouteData.PageType.IsDefined(typeof(AllowAnonymousAttribute), inherit: true))
+{
+    <RouteView RouteData="RouteData" DefaultLayout="DefaultLayout" />
+}
+else
+{
+    <AuthorizeView>
+        <Authorized>
+            <AuthorizeRouteView RouteData="RouteData" DefaultLayout="DefaultLayout">
+                <NotAuthorized Context="routeAuthentication">
+                    <p>Du saknar behörighet till den här sidan.</p>
+                </NotAuthorized>
+            </AuthorizeRouteView>
+        </Authorized>
+        <NotAuthorized>
+            <a href="/Account/Login">Logga in för att fortsätta</a>
+        </NotAuthorized>
+    </AuthorizeView>
+}
 
 @code {
     [Parameter, EditorRequired]

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Endpoints;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Antiforgery;
@@ -169,17 +170,7 @@ builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuth
 // Add HttpContextAccessor for CurrentUserService
 builder.Services.AddHttpContextAccessor();
 
-// Conditionally register CurrentUserService based on DevDisableAuth feature flag
-// This allows temporarily bypassing authentication in development for faster testing
-if (builder.Environment.IsDevelopment() && 
-    builder.Configuration.GetValue<bool>("FeatureFlags:DevDisableAuth"))
-{
-    builder.Services.AddScoped<ICurrentUserService, DevCurrentUserService>();
-}
-else
-{
-    builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
-}
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 // Register services
 builder.Services.AddScoped<INavigationPerformanceService, NavigationPerformanceService>();
@@ -376,7 +367,13 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+    .AddInteractiveServerRenderMode()
+    .Add(endpoint =>
+    {
+        // Public account pages also need the Blazor transport to be reachable before sign-in.
+        if (endpoint.Metadata.OfType<ComponentTypeMetadata>().Any())
+            endpoint.Metadata.Add(new AuthorizeAttribute());
+    });
 
 app.MapPost("/settings/pi-update/start", async (
     HttpContext context,

@@ -38,13 +38,12 @@ public class HistoricalTransactionService
             .ThenInclude(tc => tc.Category)
             .AsQueryable();
 
-        // Filter by current user if authenticated
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            query = query.Where(t => t.UserId == _currentUserService.UserId);
-        }
+        var userId = CurrentUserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            return [];
 
-        return await query.OrderByDescending(t => t.Date).ToListAsync();
+        var transactions = await query.Where(t => t.UserId == userId).OrderByDescending(t => t.Date).ToListAsync();
+        return transactions.Where(t => t.UserId == userId);
     }
 
     /// <summary>
@@ -52,14 +51,18 @@ public class HistoricalTransactionService
     /// </summary>
     public async Task<IEnumerable<Transaction>> GetTransactionHistoryAsync(int transactionId)
     {
+        var userId = CurrentUserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            return [];
+
         // Get all versions of this transaction
         // Note: In a real implementation, you'd need a way to link versions
         // For now, we demonstrate the concept
         var history = await _temporalService.GetAllVersionsAsync<Transaction>(
-            t => t.TransactionId == transactionId
+            t => t.TransactionId == transactionId && t.UserId == userId
         );
 
-        return history;
+        return history.Where(t => t.UserId == userId);
     }
 
     /// <summary>
@@ -67,11 +70,10 @@ public class HistoricalTransactionService
     /// </summary>
     public async Task<Transaction> CreateTransactionAsync(Transaction transaction)
     {
-        // Ensure user is set
-        if (_currentUserService?.IsAuthenticated == true && _currentUserService.UserId != null)
-        {
-            transaction.UserId = _currentUserService.UserId;
-        }
+        var userId = CurrentUserId;
+        if (string.IsNullOrWhiteSpace(userId))
+            throw new UnauthorizedAccessException("Du måste vara inloggad för att skapa en transaktion.");
+        transaction.UserId = userId;
 
         transaction.CreatedAt = DateTime.UtcNow;
 
@@ -96,9 +98,7 @@ public class HistoricalTransactionService
         }
 
         // Verify user ownership
-        if (_currentUserService?.IsAuthenticated == true && 
-            _currentUserService.UserId != null && 
-            current.UserId != _currentUserService.UserId)
+        if (!IsOwner(current))
         {
             throw new UnauthorizedAccessException("You don't have permission to update this transaction");
         }
@@ -111,9 +111,9 @@ public class HistoricalTransactionService
             Date = updatedData.Date,
             IsIncome = updatedData.IsIncome,
             Currency = updatedData.Currency,
-            BankSourceId = updatedData.BankSourceId,
-            PocketId = updatedData.PocketId,
-            HouseholdId = updatedData.HouseholdId,
+            BankSourceId = current.BankSourceId,
+            PocketId = current.PocketId,
+            HouseholdId = current.HouseholdId,
             UserId = current.UserId,
             CreatedAt = DateTime.UtcNow,
             // Copy other fields as needed
@@ -146,9 +146,7 @@ public class HistoricalTransactionService
         }
 
         // Verify user ownership
-        if (_currentUserService?.IsAuthenticated == true && 
-            _currentUserService.UserId != null && 
-            current.UserId != _currentUserService.UserId)
+        if (!IsOwner(current))
         {
             throw new UnauthorizedAccessException("You don't have permission to delete this transaction");
         }
@@ -157,6 +155,12 @@ public class HistoricalTransactionService
         await _temporalService.DeleteTemporalEntityAsync(current);
         return true;
     }
+
+    private string? CurrentUserId =>
+        _currentUserService?.IsAuthenticated == true ? _currentUserService.UserId : null;
+
+    private bool IsOwner(Transaction transaction) =>
+        CurrentUserId is { } userId && !string.IsNullOrWhiteSpace(userId) && transaction.UserId == userId;
 
     /// <summary>
     /// Gets income and expense totals as they were at a specific date.

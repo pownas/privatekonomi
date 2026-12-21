@@ -24,7 +24,8 @@ public class LegacyApiSecurityIntegrationTests
     {
         var migrated = new HashSet<Type>
         {
-            typeof(ApiInfoController), typeof(ApiSessionController), typeof(PersonalTransactionsController)
+            typeof(ApiInfoController), typeof(ApiSessionController), typeof(PersonalTransactionsController),
+            typeof(DataMigrationController)
         };
         var controllers = typeof(TransactionsController).Assembly.GetTypes()
             .Where(type => !type.IsAbstract && typeof(ControllerBase).IsAssignableFrom(type));
@@ -77,26 +78,26 @@ public class LegacyApiSecurityIntegrationTests
                 "/api/transactions", $"/api/transactions/{transactionId}",
                 "/api/export/transactions/csv", "/api/export/backup",
                 "/api/bankconnections", "/api/bankconnections/callback?code=secret&state=test",
-                "/api/me/dashboard", "/api/categories"
+                "/api/me/dashboard", "/api/categories", "/api/accounts", "/api/budgets"
             })
             {
                 using var response = await client.GetAsync(path);
-                Assert.AreEqual(HttpStatusCode.Forbidden, response.StatusCode, path);
+                Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode, path);
                 Assert.IsNull(response.Headers.Location, path);
                 Assert.IsFalse((await response.Content.ReadAsStringAsync()).Contains("Private Bob"), path);
             }
 
             using var create = await client.PostAsJsonAsync("/api/transactions",
                 new { userId = "bob", description = "Injected", amount = 999, date = DateTime.UtcNow });
-            Assert.AreEqual(HttpStatusCode.Forbidden, create.StatusCode);
+            Assert.AreEqual(HttpStatusCode.Unauthorized, create.StatusCode);
             using var update = await client.PutAsJsonAsync($"/api/transactions/{transactionId}", new { amount = 999 });
-            Assert.AreEqual(HttpStatusCode.Forbidden, update.StatusCode);
+            Assert.AreEqual(HttpStatusCode.Unauthorized, update.StatusCode);
             using var delete = await client.DeleteAsync($"/api/transactions/{transactionId}");
-            Assert.AreEqual(HttpStatusCode.Forbidden, delete.StatusCode);
+            Assert.AreEqual(HttpStatusCode.Unauthorized, delete.StatusCode);
             using var content = new MultipartFormDataContent();
             content.Add(new StringContent("{}"), "file", "backup.json");
             using var restore = await client.PostAsync("/api/export/backup/import", content);
-            Assert.AreEqual(HttpStatusCode.Forbidden, restore.StatusCode);
+            Assert.AreEqual(HttpStatusCode.Unauthorized, restore.StatusCode);
         }
 
         using var checkScope = factory.Services.CreateScope();
